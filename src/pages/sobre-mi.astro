@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import fotoPerfil from '../assets/foto-perfil.jpg'; 
+---
+<Layout title="Sobre mí | Diego García">
+  <main class="sobre-mi">
+
+    <h1 style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">Sobre mí</h1>
+        
+    <div>
+      <figure>
+        <Image src={fotoPerfil} alt="Fotografía de Diego García" width={300} height={300} />
+        <figcaption>
+          <p><strong>Diego García González</strong></p>
+          <p><em>Májico Qpai</em></p>
+        </figcaption>
+      </figure>
+
+      <div>
+        <p>
+          Mi historia no comienza frente al brillo aséptico de un monitor, sino en el claroscuro de dos mundos que respiraban al unísono. 
+          Por un lado, la inmersión digital en la pequeña pantalla de una Gameboy, donde los píxeles de un Pokémon Rojo en blanco y negro me enseñaban las primeras reglas de la aventura. 
+          Por el otro, el peso terrenal de la vida bajo la sombra de una panera, envuelto en el aroma denso de la hierba recién cortada y bajo la mirada inquebrantable de mi abuelo.
+        </p>
+        <p>
+          Fui moldeado por las manos de mis abuelos, educado al amparo de los <strong>valores de la vieja escuela</strong>.
+          De ellos aprendí que el trabajo no es un simple peaje, sino un orgullo profundo; la firma que uno deja en el mundo cuando hace las cosas bien. 
+          Fue precisamente en aquellos años, bajo la brisa de Berbes, donde mi imaginación quedó cautivada para siempre por el <strong>Mercedes 190</strong> de mi abuelo. Aquella máquina no era solo motor y chapa; era la materialización de lo que el esfuerzo silencioso y honrado podía construir. 
+          Ese día cerré un pacto conmigo mismo: trazaría mi propio camino a través de la creatividad hasta tener las llaves de mi vida, y que tener un Mercedes solo sea un fruto más de la perseverancia.
+        </p>
+        <p>
+          Pero el destino rara vez ofrece líneas rectas. 
+          Para alcanzar esa libertad, tomé una decisión que rozaba la locura: enfrentarme al reto monumental de estudiar <strong>Ingeniería del Software</strong> sin tener la más mínima idea de ordenadores, sencillamente porque nunca había tenido uno. 
+          Entré en un mundo de código y algoritmos con las manos vacías, pero con la determinación del que sabe que no tiene red de seguridad. 
+          Me desenvolví como lo había hecho siempre en el campo, peleando cada concepto, cada línea y cada error como nunca antes, convirtiendo la inexperiencia en un <strong>hambre voraz por aprender</strong>.
+        </p>
+        <p>
+          El lugar donde estoy ahora no es fruto de la casualidad ni de una estrella providencial. 
+          Es el resultado de un camino sin la suerte sentada en el asiento del copiloto. 
+          Es una travesía forjada a base de <strong>esfuerzo implacable, el calor de los amigos, el motor del amor y la búsqueda incesante de la libertad</strong>. 
+          Entendí que la ingeniería y la creatividad no son mundos opuestos, sino las herramientas que elegí para escribir mi propia historia, asegurándome de que, algún día, el final del relato me devuelva exactamente a donde todo empezó.
+        </p>
+      </div>
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+
+import imgGrupoB from '../assets/rally-grupo-b.jpg';
+import imgMercedes from '../assets/mercedes-190d.jpg';
+import imgPlymouth from '../assets/plymouth-superbird.jpg';
+import fotoCine from '../assets/foto-cine.jpg';
+
+/* IMPORTACIÓN DE LAS PORTADAS DE LOS DISCOS */
+import discoEasyLover from '../assets/disco-easy-lover.jpg';
+import discoManeater from '../assets/disco-maneater.jpg';
+import discoEurope from '../assets/disco-europe.jpg';
+---
+<Layout title="Aficiones | Diego García">
+  <main class="aficiones">
+    <header>
+      <h1>Pasiones y Cultura</h1>
+      <p>Un recorrido por el motor, la narrativa visual y las bandas sonoras que marcan mi ritmo.</p>
+    </header>
+
+    <section>
+      <h2>El asfalto</h2>
+      <p>
+        Mi fascinación por los coches, especialmente los clásicos, es algo visceral. Todo empezó con la película <em>Cars</em>, que plantó una semilla que luego germinó al chocar de frente con la cultura callejera del tuning y el skate. Crecí admirando los alerones exagerados y las carrocerías modificadas, entendiendo los coches no solo como máquinas, sino como expresiones de libertad urbana.
+      </p>
+      <p>
+        Fuera de las calles, la tierra y la grava también tienen mi respeto.
+        Mientras otros niños veían dibujos, yo ya sabía quiénes eran leyendas como <strong>Colin McRae</strong> o <strong>Richard Burns</strong>.
+        El rugido indomable de motores modificados hasta que no daban más de sí me enseñó que la pasión por el motor no es solo un hobby, sino una obra de arte en formato ingeniería.
+        Desde los legendarios coches del Grupo B hasta los clásicos Mercedes 190D y Plymouth Superbird, cada vehículo cuenta una historia de ingeniería, diseño y pura adrenalina.
+      </p>
+      
+      <div class="rejilla">
+        <figure>
+          <Image src={imgGrupoB} alt="Coche de Rally del mítico Grupo B" width={400} height={250} />
+          <figcaption>La bestialidad sin filtros del Grupo B.</figcaption>
+        </figure>
+        <figure>
+          <Image src={imgMercedes} alt="Mercedes 190D clásico" width={400} height={250} />
+          <figcaption>Mercedes 190D: Elegancia atemporal y el origen de un sueño.</figcaption>
+        </figure>
+        <figure>
+          <Image src={imgPlymouth} alt="Plymouth Superbird en la vida real" width={400} height={250} />
+          <figcaption>El Plymouth Superbird, el auténtico "Rey" de la pista.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>La pantalla grande</h2>
+      <div>
+        <div>
+          <p>
+            Ir al cine es uno de mis rituales sagrados. La filmografía de Tarantino me cambió la vida y redefinió mi forma de entender los diálogos y la tensión, mientras que la crudeza visual de Stanley Kubrick, completamente irregular en el panorama cinématográfico aún permanece en mi memoria.
+            Sin embargo, mi lado más nostálgico siempre pertenecerá a la magia de George Lucas con la saga de <em>Star Wars</em> y al asombro perpetuo que me provocan las obras de Steven Spielberg con <em>Jurassic Park</em> e <em>Indiana Jones</em>.
+          </p>
+          <p>
+            En cuanto a formato episódico, mis estándares son claros. <em>Attack on Titan</em> me demostró hasta dónde puede llegar la narrativa de animación, pero el trono absoluto de la televisión está reservado para la perfección de <em>Breaking Bad</em> y su impecable sucesora, <em>Better Call Saul</em>.
+          </p>
+        </div>
+        <figure>
+          <Image src={fotoCine} alt="Mi foto personal en el cine" width={350} height={350} />
+        </figure>
+      </div>
+
+      <figure class="tarjeta">
+        <figcaption><h3>Intro de Better Call Saul</h3></figcaption>
+        <video controls preload="metadata">
+          <source src="/videos/intro-better-call-saul.mp4" type="video/mp4" />
+          Tu navegador no soporta el elemento de vídeo.
+        </video>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Banda sonora</h2>
+      <p>
+        Mis listas de reproducción son un caos maravilloso. Disfruto de los corridos tumbados y no reniego de esa época dorada entre 2020 y 2022 donde el electrolatino y el reggaetón dominaban mis altavoces. 
+      </p>
+      <p>
+        Pero si tengo que ser honesto, mi corazón pertenece a otra época. Rindo pleitesía a los sintetizadores, las cajas de ritmos y el exceso de laca. <strong>Modern Talking, Phil Collins, Dire Straits, The Police</strong>... Esa es la verdadera realeza. Aquí dejo una muestra de los himnos que suenan ahora mismo en mi cabeza.
+      </p>
+
+      <div class="rejilla">
+        <article class="tarjeta">
+          <Image src={discoEasyLover} alt="Portada del single Easy Lover" width={200} height={200} />
+          <h3>Easy Lover</h3>
+          <p>Phil Collins & Philip Bailey</p>
+          <audio controls>
+            <source src="/audios/easy-lover.mp3" type="audio/mpeg" />
+          </audio>
+        </article>
+
+        <article class="tarjeta">
+          <Image src={discoManeater} alt="Portada del single Maneater" width={200} height={200} />
+          <h3>Maneater</h3>
+          <p>Daryl Hall & John Oates</p>
+          <audio controls>
+            <source src="/audios/maneater.mp3" type="audio/mpeg" />
+          </audio>
+        </article>
+
+        <article class="tarjeta">
+          <Image src={discoEurope} alt="Portada del disco de Europe" width={200} height={200} />
+          <h3>Open Your Heart</h3>
+          <p>Europe</p>
+          <audio controls>
+            <source src="/audios/open-your-heart.mp3" type="audio/mpeg" />
+          </audio>
+        </article>
+      </div>
+    </section>
+  </main>
+</Layout>
