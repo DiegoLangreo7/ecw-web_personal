@@ -2,12 +2,9 @@
    1. RESET CSS Y ESTÁNDARES MODERNOS
    ========================================= */
 *, *::before, *::after { box-sizing: border-box; }
-body, h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
+body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol { margin: 0; padding: 0; }
 img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
 
-/* =========================================
-   2. VARIABLES
-   ========================================= */
 /* =========================================
    2. VARIABLES
    ========================================= */
@@ -23,7 +20,7 @@ img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto
 
 html { font-size: clamp(16px, 1vw + 14px, 18px); scroll-behavior: smooth; }
 body { font-family: var(--fuente-texto), sans-serif; color: var(--color-texto); background-color: var(--color-fondo); line-height: 1.7; min-height: 100dvh; display: flex; flex-direction: column; }
-h1, h2, h3, h4 { font-family: var(--fuente-titulos), sans-serif; }
+h1, h2, h3, h4 { font-family: var(--fuente-titulos), sans-serif; color: inherit; background-color: transparent; }
 
 /* =========================================
    3. ELEMENTOS GLOBALES
@@ -46,14 +43,12 @@ main:not(.inicio) { padding: 2rem 1.5rem 4rem; max-width: 1000px; margin: 0 auto
 main > header { text-align: center; margin-bottom: 4rem; }
 main > header h1 { color: var(--color-primario); background-color: transparent; font-size: 3rem; margin-bottom: 0.5rem; letter-spacing: -1px; }
 main > header p { color: #475569; background-color: transparent; font-size: 1.2rem; max-width: 600px; margin: 0 auto; font-weight: 500; }
-
-/* Utilitarios compartidos */
-.rejilla { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; width: 100%; }
-@media (min-width: 768px) { .rejilla { grid-template-columns: repeat(3, 1fr); } }
+main ul { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; width: 100%; list-style: none; }
+@media (min-width: 768px) { main ul { grid-template-columns: repeat(3, 1fr); } }
 .tarjeta { background-color: white; color: var(--color-texto); border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); padding: 2.5rem 2rem; }
 
 /* =========================================
-   4. ESTILOS DESACOPLADOS POR PÁGINA
+   4. ESTILOS POR PÁGINA
    ========================================= */
 
 /* --> INICIO */
@@ -61,40 +56,41 @@ main > header p { color: #475569; background-color: transparent; font-size: 1.2r
 .inicio header { text-align: center; max-width: 800px; width: 90%; animation: fade-in-up 1s ease-out; padding: 2rem; margin: 0; }
 .inicio h1 { font-size: 4rem; font-weight: 300; color: var(--color-primario); background-color: transparent; letter-spacing: -1.5px; }
 .inicio p:first-of-type { color: var(--color-acento); background-color: transparent; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin: 1rem auto 1.5rem auto; }
-.inicio hr { height: 1px; width: 60px; background-color: var(--color-primario); color: transparent; opacity: 0.2; margin: 0 auto 1.5rem auto; border: none; }
+.inicio hr { background-color: var(--color-primario); color: transparent; height: 1px; width: 60px; opacity: 0.2; margin: 0 auto 1.5rem auto; border: none; }
 .inicio p:last-of-type { font-size: 1.15rem; font-weight: 400; color: var(--color-texto); background-color: transparent; }
 @keyframes fade-in-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
 /* --> SOBRE MÍ */
-.sobre-mi > div { display: flex; flex-direction: column; gap: 3rem; }
-.sobre-mi figure { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 2rem; border-bottom: 1px solid #e2e8f0; }
-.sobre-mi img { border-radius: 50%; object-fit: cover; box-shadow: 0 10px 25px rgba(42, 67, 56, 0.15); margin-bottom: 1.5rem; border: 4px solid white; }
+.sobre-mi { display: flex; flex-direction: column; gap: 3rem; }
+.sobre-mi figure { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 2rem; border-bottom: 1px solid #e2e8f0; margin: 0 auto; }
+.sobre-mi img { border-radius: 50%; object-fit: cover; box-shadow: 0 10px 25px rgba(42, 67, 56, 0.15); margin: 0 auto 1.5rem auto; border: 4px solid white; }
 .sobre-mi figcaption p { margin: 0.3rem 0; color: #334155; background-color: transparent; font-size: 0.95rem; }
 .sobre-mi figcaption strong { color: var(--color-primario); background-color: transparent; }
-.sobre-mi > div > div { font-family: 'Georgia', serif; color: #334155; background-color: transparent; line-height: 1.9; font-size: 1.15rem; }
-.sobre-mi > div > div p { margin-bottom: 2rem; text-align: justify; }
-.sobre-mi > div > div p:first-of-type::first-letter { font-size: 3.5rem; font-weight: bold; color: var(--color-acento); background-color: transparent; float: left; line-height: 1; margin-right: 0.5rem; margin-top: 0.2rem; font-family: var(--fuente-titulos), sans-serif; }
+.sobre-mi > article { font-family: 'Georgia', serif; color: #334155; background-color: transparent; line-height: 1.9; font-size: 1.15rem; }
+.sobre-mi > article h2 { color: var(--color-primario); background-color: transparent; margin-bottom: 1.5rem; }
+.sobre-mi > article p { margin-bottom: 2rem; text-align: justify; }
+.sobre-mi > article p:first-of-type::first-letter { font-family: var(--fuente-titulos), sans-serif; color: var(--color-acento); background-color: transparent; font-size: 3.5rem; font-weight: bold; float: left; line-height: 1; margin-right: 0.5rem; margin-top: 0.2rem; }
 
 /* --> EL CAMINO */
-.el-camino > div { position: relative; padding: 2rem 0; }
-.el-camino > div::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: linear-gradient(to bottom, var(--color-acento), var(--color-primario)); transform: translateX(-50%); }
-.el-camino article { position: relative; width: 50%; padding-right: 3rem; margin-bottom: 4rem; }
-.el-camino article:nth-child(even) { left: 50%; padding-right: 0; padding-left: 3rem; }
-.el-camino span { position: absolute; top: 0; right: -8px; width: 16px; height: 16px; background-color: var(--color-fondo); color: transparent; border: 3px solid var(--color-acento); border-radius: 50%; z-index: 1; transition: transform 0.3s ease, background-color 0.3s ease; }
-.el-camino article:nth-child(even) span { right: auto; left: -8px; }
-.el-camino article:last-child span { border-color: var(--color-primario); }
-.el-camino article:hover span { transform: scale(1.3); background-color: var(--color-acento); color: transparent; }
-.el-camino article:last-child:hover span { background-color: var(--color-primario); color: transparent; }
+.el-camino > ol { position: relative; padding: 2rem 0; list-style: none; }
+.el-camino > ol::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: linear-gradient(to bottom, var(--color-acento), var(--color-primario)); transform: translateX(-50%); }
+.el-camino li { position: relative; width: 50%; padding-right: 3rem; margin-bottom: 4rem; }
+.el-camino li:nth-child(even) { left: 50%; padding-right: 0; padding-left: 3rem; }
+.el-camino li::after { content: ''; position: absolute; top: 0; right: -8px; width: 16px; height: 16px; background-color: var(--color-fondo); color: transparent; border: 3px solid var(--color-acento); border-radius: 50%; z-index: 1; transition: transform 0.3s ease, background-color 0.3s ease; }
+.el-camino li:nth-child(even)::after { right: auto; left: -8px; }
+.el-camino li:last-child::after { border-color: var(--color-primario); background-color: var(--color-fondo); color: transparent; }
+.el-camino li:hover::after { transform: scale(1.3); background-color: var(--color-acento); color: transparent; }
+.el-camino li:last-child:hover::after { background-color: var(--color-primario); color: transparent; }
 .el-camino h2 { color: var(--color-primario); background-color: transparent; font-size: 1.8rem; margin-bottom: 0.5rem; }
 .el-camino p { font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem; text-align: justify; hyphens: auto; }
-.el-camino figure { margin-top: 2rem; }
-.el-camino img { border-radius: 8px; border: 1px solid #e2e8f0; }
+.el-camino figure { margin-top: 2rem; text-align: center; }
+.el-camino img { border-radius: 8px; border: 1px solid #e2e8f0; margin: 0 auto; }
 
 @media (max-width: 768px) {
-  .el-camino > div::before { left: 20px; }
-  .el-camino article { width: 100%; padding-left: 50px; padding-right: 0; }
-  .el-camino article:nth-child(even) { left: 0; }
-  .el-camino span, .el-camino article:nth-child(even) span { left: 12px; right: auto; }
+  .el-camino > ol::before { left: 20px; }
+  .el-camino li { width: 100%; padding-left: 50px; padding-right: 0; }
+  .el-camino li:nth-child(even) { left: 0; padding-left: 50px; padding-right: 0; }
+  .el-camino li::after, .el-camino li:nth-child(even)::after { left: 12px; right: auto; }
 }
 
 /* --> AFICIONES */
@@ -104,13 +100,14 @@ main > header p { color: #475569; background-color: transparent; font-size: 1.2r
 .aficiones section:nth-of-type(2) > div { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; margin-bottom: 2rem; }
 .aficiones section:nth-of-type(2) > div > div { flex: 1; min-width: 300px; }
 .aficiones section:nth-of-type(2) p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem; text-align: justify; hyphens: auto; }
-.aficiones section:nth-of-type(2) > div > figure { flex: 0 0 auto; margin: 0 auto; }
-.aficiones img { border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+.aficiones section:nth-of-type(2) > div > figure { flex: 0 0 auto; margin: 0 auto; text-align: center; }
+.aficiones figure { text-align: center; }
+.aficiones img { border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s ease; margin: 0 auto; }
 .aficiones img:hover { transform: scale(1.02); }
 .aficiones figcaption { text-align: center; font-size: 0.9rem; color: #475569; background-color: transparent; margin-top: 0.5rem; font-style: italic; }
-.aficiones figure.tarjeta { text-align: center; }
+.aficiones figure.tarjeta { text-align: center; margin: 0 auto; }
 .aficiones figure.tarjeta h3 { color: var(--color-primario); background-color: transparent; margin-bottom: 1rem; }
-.aficiones video { width: 100%; max-width: 600px; border-radius: 6px; outline: none; margin: 0 auto; }
+.aficiones video { width: 100%; max-width: 600px; border-radius: 6px; outline: none; margin: 0 auto; display: block; }
 .aficiones article { text-align: center; padding: 1.5rem; }
 .aficiones article h3 { margin-bottom: 0.5rem; color: var(--color-primario); background-color: transparent; font-size: 1.1rem; }
 .aficiones article p { margin-bottom: 1rem; font-size: 0.9rem; color: #475569; background-color: transparent; }
@@ -118,7 +115,7 @@ main > header p { color: #475569; background-color: transparent; font-size: 1.2r
 .aficiones article img { margin: 0 auto 1.5rem auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; }
 
 /* --> CONTACTO */
-.contacto a { text-decoration: none; color: var(--color-texto); background-color: transparent; display: flex; flex-direction: column; align-items: center; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.contacto a { text-decoration: none; color: var(--color-texto); background-color: transparent; display: flex; flex-direction: column; align-items: center; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; height: 100%; }
 .contacto a:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(42, 67, 56, 0.1); border-color: var(--color-acento); }
 .contacto h2 { color: var(--color-primario); background-color: transparent; margin-bottom: 0.5rem; font-size: 1.5rem; }
 .contacto p { color: #475569; background-color: transparent; font-size: 0.95rem; }
