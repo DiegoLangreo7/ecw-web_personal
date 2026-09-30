@@ -1,13 +1,32 @@
-/* =========================================
+/* ==========================================================================
+   HOJA DE ESTILOS PRINCIPAL - SITIO WEB PERSONAL
+   ==========================================================================
+   ÍNDICE DE CONTENIDOS:
    1. RESET CSS Y ESTÁNDARES MODERNOS
-   ========================================= */
+   2. VARIABLES GLOBALES Y TIPOGRAFÍA
+   3. ELEMENTOS GLOBALES (Layout, Cabecera, Pie de página, Tarjetas)
+   4. ESTILOS POR PÁGINA (Vistas específicas)
+      4.1. Inicio
+      4.2. Sobre Mí
+      4.3. El Camino
+      4.4. Aficiones
+      4.5. Contacto
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. RESET CSS Y ESTÁNDARES MODERNOS
+   Descripción: Normalización básica para asegurar consistencia entre navegadores.
+   ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol { margin: 0; padding: 0; }
 img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
 
-/* =========================================
-   2. VARIABLES
-   ========================================= */
+
+/* ==========================================================================
+   2. VARIABLES GLOBALES Y TIPOGRAFÍA
+   Descripción: Paleta de colores, fuentes y configuración base del documento.
+   ========================================================================== */
 :root {
   --color-fondo: #F6F5F2;
   --color-texto: #2C3631;
@@ -22,10 +41,13 @@ html { font-size: clamp(16px, 1vw + 14px, 18px); scroll-behavior: smooth; }
 body { font-family: var(--fuente-texto), sans-serif; color: var(--color-texto); background-color: var(--color-fondo); line-height: 1.7; min-height: 100dvh; display: flex; flex-direction: column; }
 h1, h2, h3, h4 { font-family: var(--fuente-titulos), sans-serif; color: inherit; background-color: transparent; }
 
-/* =========================================
+
+/* ==========================================================================
    3. ELEMENTOS GLOBALES
-   ========================================= */
-/* Nav Bar */
+   Descripción: Estilos transversales aplicados a toda la estructura del sitio.
+   ========================================================================== */
+
+/* --- 3.1 Cabecera de Navegación (Nav Bar) --- */
 body > header { background-color: var(--color-cabecera); color: #E2E8F0; padding: 1.2rem 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
 body > header nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 3rem; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
 body > header a { color: #E2E8F0; background-color: transparent; text-decoration: none; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.8px; padding: 0.4rem 0; position: relative; transition: color 0.3s ease; }
@@ -34,10 +56,10 @@ body > header a:hover, body > header a:active { color: white; background-color: 
 body > header a:hover::after { width: 100%; }
 body > header a:focus-visible { outline: 2px dashed var(--color-acento); outline-offset: 6px; border-radius: 4px; color: white; background-color: transparent; }
 
-/* Footer */
+/* --- 3.2 Pie de Página (Footer) --- */
 body > footer { background-color: var(--color-cabecera); color: #E2E8F0; text-align: center; padding: 0.8rem 1rem; font-size: 0.85rem; font-weight: 400; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 
-/* Layout Main */
+/* --- 3.3 Contenedor Principal (Layout Main) --- */
 main { flex: 1; }
 main:not(.inicio) { padding: 2rem 1.5rem 4rem; max-width: 1000px; margin: 0 auto; }
 main > header { text-align: center; margin-bottom: 4rem; }
@@ -45,13 +67,20 @@ main > header h1 { color: var(--color-primario); background-color: transparent; 
 main > header p { color: #475569; background-color: transparent; font-size: 1.2rem; max-width: 600px; margin: 0 auto; font-weight: 500; }
 main ul { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; width: 100%; list-style: none; }
 @media (min-width: 768px) { main ul { grid-template-columns: repeat(3, 1fr); } }
-.tarjeta { background-color: white; color: var(--color-texto); border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); padding: 2.5rem 2rem; }
 
-/* =========================================
-   4. ESTILOS POR PÁGINA
-   ========================================= */
+/* --- 3.4 Sistema de Tarjetas (Selectores Estructurales) --- */
+main > ul li > a, 
+.aficiones ul li > article, 
+main > ol li > article,
+.aficiones section:nth-of-type(2) > figure:last-child { background-color: white; color: var(--color-texto); border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); padding: 2.5rem 2rem; }
 
-/* --> INICIO */
+
+/* ==========================================================================
+   4. ESTILOS POR PÁGINA (VISTAS ESPECÍFICAS)
+   Descripción: Reglas aplicadas a cada una de las 5 vistas del proyecto.
+   ========================================================================== */
+
+/* --- 4.1. VISTA: INICIO --- */
 .inicio { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 100px); }
 .inicio header { text-align: center; max-width: 800px; width: 90%; animation: fade-in-up 1s ease-out; padding: 2rem; margin: 0; }
 .inicio h1 { font-size: 4rem; font-weight: 300; color: var(--color-primario); background-color: transparent; letter-spacing: -1.5px; }
@@ -60,7 +89,7 @@ main ul { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem
 .inicio p:last-of-type { font-size: 1.15rem; font-weight: 400; color: var(--color-texto); background-color: transparent; }
 @keyframes fade-in-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
-/* --> SOBRE MÍ */
+/* --- 4.2. VISTA: SOBRE MÍ --- */
 .sobre-mi { display: flex; flex-direction: column; gap: 3rem; }
 .sobre-mi figure { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 2rem; border-bottom: 1px solid #e2e8f0; margin: 0 auto; }
 .sobre-mi img { border-radius: 50%; object-fit: cover; box-shadow: 0 10px 25px rgba(42, 67, 56, 0.15); margin: 0 auto 1.5rem auto; border: 4px solid white; }
@@ -71,7 +100,7 @@ main ul { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem
 .sobre-mi > article p { margin-bottom: 2rem; text-align: justify; }
 .sobre-mi > article p:first-of-type::first-letter { font-family: var(--fuente-titulos), sans-serif; color: var(--color-acento); background-color: transparent; font-size: 3.5rem; font-weight: bold; float: left; line-height: 1; margin-right: 0.5rem; margin-top: 0.2rem; }
 
-/* --> EL CAMINO */
+/* --- 4.3. VISTA: EL CAMINO --- */
 .el-camino > ol { position: relative; padding: 2rem 0; list-style: none; }
 .el-camino > ol::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: linear-gradient(to bottom, var(--color-acento), var(--color-primario)); transform: translateX(-50%); }
 .el-camino li { position: relative; width: 50%; padding-right: 3rem; margin-bottom: 4rem; }
@@ -93,22 +122,27 @@ main ul { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem
   .el-camino li::after, .el-camino li:nth-child(even)::after { left: 12px; right: auto; }
 }
 
-/* --> AFICIONES */
+/* --- 4.4. VISTA: AFICIONES --- */
+/* Layout y Textos Base */
 .aficiones > section { margin-bottom: 5rem; padding-bottom: 3rem; border-bottom: 1px solid #e2e8f0; }
 .aficiones h2 { color: var(--color-acento); background-color: transparent; font-size: 2rem; margin-bottom: 1.5rem; }
 .aficiones > section > p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem; text-align: justify; hyphens: auto; }
+
+/* Grid Estructural (Sección: La Pantalla Grande) */
 .aficiones section:nth-of-type(2) { display: grid; grid-template-columns: 1fr; align-items: center; }
 @media (min-width: 800px) { .aficiones section:nth-of-type(2) { grid-template-columns: 1fr auto; column-gap: 2rem; } }
-.aficiones section:nth-of-type(2) > h2, .aficiones section:nth-of-type(2) > figure.tarjeta { grid-column: 1 / -1; }
+.aficiones section:nth-of-type(2) > h2, .aficiones section:nth-of-type(2) > figure:last-child { grid-column: 1 / -1; }
 .aficiones section:nth-of-type(2) > p { grid-column: 1 / 2; font-size: 1.1rem; line-height: 1.8; text-align: justify; margin-bottom: 1rem; hyphens: auto; }
-.aficiones section:nth-of-type(2) > figure:not(.tarjeta) { grid-column: 1 / -1; margin: 0 auto 2rem auto; }
-@media (min-width: 800px) { .aficiones section:nth-of-type(2) > figure:not(.tarjeta) { grid-column: 2 / 3; grid-row: 2 / 4; margin: 0; } }
+.aficiones section:nth-of-type(2) > figure:not(:last-child) { grid-column: 1 / -1; margin: 0 auto 2rem auto; }
+@media (min-width: 800px) { .aficiones section:nth-of-type(2) > figure:not(:last-child) { grid-column: 2 / 3; grid-row: 2 / 4; margin: 0; } }
+
+/* Elementos Multimedia (Imágenes, Vídeo, Audio) */
 .aficiones figure { text-align: center; }
 .aficiones img { border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s ease; margin: 0 auto; }
 .aficiones img:hover { transform: scale(1.02); }
 .aficiones figcaption { text-align: center; font-size: 0.9rem; color: #475569; background-color: transparent; margin-top: 0.5rem; font-style: italic; }
-.aficiones figure.tarjeta { text-align: center; margin: 0 auto; }
-.aficiones figure.tarjeta h3 { color: var(--color-primario); background-color: transparent; margin-bottom: 1rem; }
+.aficiones section:nth-of-type(2) > figure:last-child { text-align: center; margin: 0 auto; }
+.aficiones section:nth-of-type(2) > figure:last-child h3 { color: var(--color-primario); background-color: transparent; margin-bottom: 1rem; }
 .aficiones video { width: 100%; max-width: 600px; border-radius: 6px; outline: none; margin: 0 auto; display: block; }
 .aficiones article { text-align: center; padding: 1.5rem; }
 .aficiones article h3 { margin-bottom: 0.5rem; color: var(--color-primario); background-color: transparent; font-size: 1.1rem; }
@@ -116,7 +150,7 @@ main ul { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem
 .aficiones audio { width: 100%; height: 40px; outline: none; }
 .aficiones article img { margin: 0 auto 1.5rem auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; }
 
-/* --> CONTACTO */
+/* --- 4.5. VISTA: CONTACTO --- */
 .contacto a { text-decoration: none; color: var(--color-texto); background-color: transparent; display: flex; flex-direction: column; align-items: center; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; height: 100%; }
 .contacto a:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(42, 67, 56, 0.1); border-color: var(--color-acento); }
 .contacto h2 { color: var(--color-primario); background-color: transparent; margin-bottom: 0.5rem; font-size: 1.5rem; }
