@@ -65,6 +65,14 @@ import Layout from '../../layouts/Layout.astro';
       if (end < content.length) preview.append(' ...');
     };
     const routes = ['/en/', '/en/about-me', '/en/experience', '/en/interests', '/en/contact', '/en/site-map'];
+    const viewNames: Record<string, string> = {
+      '/en/': 'Home',
+      '/en/about-me': 'About me',
+      '/en/experience': 'Experience',
+      '/en/interests': 'Interests',
+      '/en/contact': 'Contact',
+      '/en/site-map': 'Site map'
+    };
     const index = await Promise.all(routes.map(async (route) => {
       try {
         const response = await fetch(route);
@@ -94,7 +102,7 @@ import Layout from '../../layouts/Layout.astro';
       item.dataset.preview = content;
       link.href = route;
       link.textContent = heading;
-      section.textContent = `Section: ${heading}`;
+      section.textContent = `View: ${viewNames[route] ?? route}`;
       preview.textContent = content;
       item.append(link, section, preview);
       item.hidden = true;

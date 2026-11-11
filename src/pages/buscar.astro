@@ -15,47 +15,62 @@ import Layout from '../layouts/Layout.astro';
       <button type="submit">Buscar</button>
     </form>
 
+    <!-- Contenedor para mensajes de estado accesibles (ej. "3 resultados encontrados") -->
     <output aria-live="polite"></output>
+    <!-- Lista donde se inyectarán los resultados de búsqueda -->
     <ul></ul>
   </main>
 </Layout>
 
 <script>
+  // Referencias a los elementos del DOM
   const form = document.querySelector('.busqueda form');
   const input = document.querySelector('.busqueda input');
   const output = document.querySelector('.busqueda output');
   const resultsList = document.querySelector('.busqueda > ul');
 
+  // Verificación de que todos los elementos existen y son del tipo correcto
   if (form instanceof HTMLFormElement && input instanceof HTMLInputElement && output instanceof HTMLOutputElement && resultsList instanceof HTMLUListElement) {
+    
+    // Función para normalizar texto: elimina tildes y convierte a minúsculas para una búsqueda flexible
     const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+    
+    // Función para generar un fragmento de texto (preview) resaltando la coincidencia encontrada
     const renderPreview = (preview: HTMLParagraphElement, content: string, query: string) => {
       const characters = Array.from(content);
       const normalizedCharacters = characters.map((character) => normalize(character));
       const normalizedContent = normalizedCharacters.join('');
       const matchPosition = normalizedContent.indexOf(query);
 
+      // Si no hay coincidencia, mostramos el texto tal cual
       if (matchPosition < 0) {
         preview.textContent = content;
         return;
       }
 
+      // Cálculo de offsets para mapear la posición del texto normalizado al texto original
       const offsets = normalizedCharacters.reduce<number[]>((values, character, index) => {
+        // Corrección: index - 1
         values.push((values[index - 1] ?? 0) + character.length);
         return values;
       }, []);
+      
       const startCharacter = offsets.findIndex((offset) => offset > matchPosition);
       const endPosition = matchPosition + query.length;
       const endCharacter = offsets.findIndex((offset) => offset >= endPosition) + 1;
+      
       const originalStart = characters.slice(0, startCharacter).join('').length;
       const originalEnd = originalStart;
       const originalMatchEnd = characters.slice(0, endCharacter).join('').length;
 
+      // Extraemos un fragmento de texto alrededor de la coincidencia (70 caracteres antes, 110 después)
       const start = Math.max(0, originalEnd - 70);
       const end = Math.min(content.length, originalMatchEnd + 110);
       const before = content.slice(start, originalEnd);
       const match = content.slice(originalEnd, originalMatchEnd);
       const after = content.slice(originalMatchEnd, end);
 
+      // Limpiamos el párrafo y construimos el nuevo contenido con la etiqueta <mark> para resaltar
       preview.replaceChildren();
       if (start > 0) preview.append('... ');
       preview.append(before);
@@ -64,17 +79,34 @@ import Layout from '../layouts/Layout.astro';
       preview.append(highlighted, after);
       if (end < content.length) preview.append(' ...');
     };
+
+    // Rutas estáticas del sitio web que serán indexadas por el buscador
     const routes = ['/', '/sobre-mi', '/formacion-trabajo', '/aficiones', '/contacto', '/mapa-sitio'];
+    const viewNames: Record<string, string> = {
+      '/': 'Inicio',
+      '/sobre-mi': 'Sobre mí',
+      '/formacion-trabajo': 'Experiencia',
+      '/aficiones': 'Aficiones',
+      '/contacto': 'Contacto',
+      '/mapa-sitio': 'Mapa del sitio'
+    };
+    
+    // Proceso de indexación asíncrona: se obtienen todas las páginas mediante Fetch API
     const index = await Promise.all(routes.map(async (route) => {
       try {
         const response = await fetch(route);
         if (!response.ok) return [];
+        
+        // Convertimos la respuesta HTML en un DOM virtual para poder consultarlo
         const pageDocument = new DOMParser().parseFromString(await response.text(), 'text/html');
         const main = pageDocument.querySelector('main');
         if (!main) return [];
+        
+        // Extraemos las secciones principales para dividir el contenido de manera semántica
         const blocks = Array.from(main.querySelectorAll(':scope > section, :scope > aside, :scope > article, :scope > ul'));
         const elements = blocks.length > 0 ? blocks : [main];
 
+        // Mapeamos los elementos encontrados a un objeto con la ruta, título y contenido
         return elements.map((element) => {
           const heading = element.querySelector('h2, h3, h1')?.textContent?.trim() ?? pageDocument.title;
           const content = element.textContent?.trim() ?? '';
@@ -85,23 +117,30 @@ import Layout from '../layouts/Layout.astro';
       }
     }));
 
+    // Inyectamos todos los resultados en el DOM (inicialmente ocultos)
     index.flat().forEach(({ route, heading, text, content }) => {
       const item = document.createElement('li');
       const link = document.createElement('a');
       const section = document.createElement('span');
       const preview = document.createElement('p');
+      
+      // Guardamos atributos data-* para facilitar el filtrado posterior sin volver a consultar el DOM
       item.dataset.searchText = text;
       item.dataset.preview = content;
+      
       link.href = route;
       link.textContent = heading;
-      section.textContent = `Sección: ${heading}`;
+      section.textContent = `Vista: ${viewNames[route] ?? route}`;
       preview.textContent = content;
+      
       item.append(link, section, preview);
-      item.hidden = true;
+      item.hidden = true; // Se oculta por defecto hasta que haya una búsqueda
       resultsList.append(item);
     });
 
     const results = resultsList.querySelectorAll('li');
+    
+    // Función central de búsqueda: filtra los <li> generados basándose en el input del usuario
     const updateResults = () => {
       const query = normalize(input.value.trim());
       let matches = 0;
@@ -110,8 +149,11 @@ import Layout from '../layouts/Layout.astro';
         if (!(result instanceof HTMLLIElement)) return;
         const searchableText = normalize(result.dataset.searchText ?? '');
         const originalText = result.dataset.preview ?? '';
+        
+        // Comprobamos si el texto de búsqueda está incluido en el texto del elemento
         const visible = query.length > 0 && searchableText.includes(query);
         result.hidden = !visible;
+        
         const preview = result.querySelector('p');
         if (preview instanceof HTMLParagraphElement && visible) {
           renderPreview(preview, originalText, query);
@@ -119,6 +161,7 @@ import Layout from '../layouts/Layout.astro';
         if (visible) matches += 1;
       });
 
+      // Actualizamos el mensaje de estado (accesibilidad)
       output.textContent = query.length === 0
         ? ''
         : matches === 0
@@ -126,12 +169,17 @@ import Layout from '../layouts/Layout.astro';
           : `${matches} resultado(s) encontrado(s).`;
     };
 
+    // Soporte para búsqueda por URL (ej. ?q=término)
     input.value = new URLSearchParams(window.location.search).get('q') ?? '';
+    
+    // Event listeners para buscar en tiempo real al escribir y al enviar el formulario
     input.addEventListener('input', updateResults);
     form.addEventListener('submit', (event) => {
-      event.preventDefault();
+      event.preventDefault(); // Evitamos que la página se recargue
       updateResults();
     });
+    
+    // Ejecutamos una vez al cargar por si hay un parámetro 'q' en la URL
     updateResults();
   }
 </script>
