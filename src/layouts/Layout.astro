@@ -2,6 +2,8 @@
 import '../styles/global.css';
 const { title, mostrarFooter = true, idioma = 'es' } = Astro.props;
 const es = idioma === 'es';
+const en = idioma === 'en';
+const ast = idioma === 'ast';
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const paginas = {
   '/sobre-mi': 'Sobre mí',
@@ -15,10 +17,16 @@ const paginas = {
   '/en/interests': 'Interests',
   '/en/contact': 'Contact',
   '/en/site-map': 'Site map',
-  '/en/search': 'Search'
+  '/en/search': 'Search',
+  '/ast/sobre-mi': 'Sobre min',
+  '/ast/formacion-trabayo': 'Esperiencia',
+  '/ast/aficiones': 'Aficiones',
+  '/ast/contactu': 'Contactu',
+  '/ast/mapa-sitiu': 'Mapa del sitiu',
+  '/ast/buscar': 'Buscar'
 };
 const pageLabel = paginas[pathname as keyof typeof paginas];
-const esInicio = pathname === '/' || pathname === '/en/';
+const esInicio = pathname === '/' || pathname === '/en/' || pathname === '/ast/';
 const equivalentes = {
   '/': '/en/',
   '/sobre-mi': '/en/about-me',
@@ -26,10 +34,37 @@ const equivalentes = {
   '/aficiones': '/en/interests',
   '/contacto': '/en/contact',
   '/mapa-sitio': '/en/site-map',
-  '/buscar': '/en/search'
+  '/buscar': '/en/search',
+  '/ast/': '/en/',
+  '/ast/sobre-mi': '/en/about-me',
+  '/ast/formacion-trabayo': '/en/experience',
+  '/ast/aficiones': '/en/interests',
+  '/ast/contactu': '/en/contact',
+  '/ast/mapa-sitiu': '/en/site-map',
+  '/ast/buscar': '/en/search'
 };
-const rutaInglesa = equivalentes[pathname as keyof typeof equivalentes] ?? '/en/';
-const rutaEspanola = Object.entries(equivalentes).find(([, inglesa]) => inglesa === pathname)?.[0] ?? '/';
+const asturiano = {
+  '/': '/ast/',
+  '/sobre-mi': '/ast/sobre-mi',
+  '/formacion-trabajo': '/ast/formacion-trabayo',
+  '/aficiones': '/ast/aficiones',
+  '/contacto': '/ast/contactu',
+  '/mapa-sitio': '/ast/mapa-sitiu',
+  '/buscar': '/ast/buscar'
+};
+const equivalenciaEspanola = pathname in asturiano ? pathname : Object.entries(equivalentes).find(([, inglesa]) => inglesa === pathname)?.[0]
+  ?? Object.entries(asturiano).find(([, asturiana]) => asturiana === pathname)?.[0]
+  ?? '/';
+const rutaEspanola = equivalenciaEspanola;
+const rutaInglesa = es ? equivalentes[pathname as keyof typeof equivalentes] ?? '/en/' : pathname.startsWith('/ast/')
+  ? equivalentes[pathname as keyof typeof equivalentes] ?? '/en/'
+  : pathname;
+const rutaAsturiana = ast ? asturiano[equivalenciaEspanola as keyof typeof asturiano] ?? '/ast/' : asturiano[equivalenciaEspanola as keyof typeof asturiano] ?? '/ast/';
+const rutaSiguiente = es ? rutaInglesa : en ? rutaAsturiana : rutaEspanola;
+const idiomaSiguiente = es ? 'en' : en ? 'ast' : 'es';
+const textoSiguiente = es ? 'EN' : en ? 'AS' : 'ES';
+const siteUrl = Astro.site ?? new URL('https://uo294255.netlify.app/');
+const absoluteUrl = (route: string) => new URL(route.replace(/^\/+/, ''), siteUrl).href;
 ---
 <html lang={idioma}>
   <head>
@@ -37,20 +72,21 @@ const rutaEspanola = Object.entries(equivalentes).find(([, inglesa]) => inglesa 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <title>{title}</title>
-    <meta name="description" content={es ? 'Web personal de Diego García.' : 'Diego García personal website.'} />
-    <link rel="alternate" hreflang="es" href={es ? pathname : rutaEspanola} />
-    <link rel="alternate" hreflang="en" href={es ? rutaInglesa : pathname} />
-    <link rel="alternate" hreflang="x-default" href="/" />
+    <meta name="description" content={es ? 'Web personal de Diego García.' : en ? 'Diego García personal website.' : 'Sitiu web personal de Diego García.'} />
+    <link rel="alternate" hreflang="es" href={absoluteUrl(es ? pathname : rutaEspanola)} />
+    <link rel="alternate" hreflang="en" href={absoluteUrl(en ? pathname : rutaInglesa)} />
+    <link rel="alternate" hreflang="ast" href={absoluteUrl(ast ? pathname : rutaAsturiana)} />
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl('/')} />
   </head>
   <body>
     <header>
       <details open>
-        <summary aria-label={es ? 'Abrir menú de navegación' : 'Open navigation menu'} title={es ? 'Menú' : 'Menu'}>
+        <summary aria-label={es ? 'Abrir menú de navegación' : en ? 'Open navigation menu' : 'Abrir menú de navegación'} title={es ? 'Menú' : en ? 'Menu' : 'Menú'}>
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
             <path d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
         </summary>
-        <nav aria-label={es ? 'Navegación principal' : 'Main navigation'}>
+        <nav aria-label={es ? 'Navegación principal' : en ? 'Main navigation' : 'Navegación principal'}>
           {es ? (
             <>
               <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Inicio</a>
@@ -59,7 +95,7 @@ const rutaEspanola = Object.entries(equivalentes).find(([, inglesa]) => inglesa 
               <a href="/aficiones" aria-current={pathname === '/aficiones' ? 'page' : undefined}>Aficiones</a>
               <a href="/contacto" aria-current={pathname === '/contacto' ? 'page' : undefined}>Contacto</a>
             </>
-          ) : (
+          ) : en ? (
             <>
               <a href="/en/" aria-current={pathname === '/en' ? 'page' : undefined}>Home</a>
               <a href="/en/about-me" aria-current={pathname === '/en/about-me' ? 'page' : undefined}>About me</a>
@@ -67,18 +103,22 @@ const rutaEspanola = Object.entries(equivalentes).find(([, inglesa]) => inglesa 
               <a href="/en/interests" aria-current={pathname === '/en/interests' ? 'page' : undefined}>Interests</a>
               <a href="/en/contact" aria-current={pathname === '/en/contact' ? 'page' : undefined}>Contact</a>
             </>
+          ) : (
+            <>
+              <a href="/ast/" aria-current={pathname === '/ast' ? 'page' : undefined}>Aniciu</a>
+              <a href="/ast/sobre-mi" aria-current={pathname === '/ast/sobre-mi' ? 'page' : undefined}>Sobre min</a>
+              <a href="/ast/formacion-trabayo" aria-current={pathname === '/ast/formacion-trabayo' ? 'page' : undefined}>Esperiencia</a>
+              <a href="/ast/aficiones" aria-current={pathname === '/ast/aficiones' ? 'page' : undefined}>Aficiones</a>
+              <a href="/ast/contactu" aria-current={pathname === '/ast/contactu' ? 'page' : undefined}>Contactu</a>
+            </>
           )}
         </nav>
       </details>
-      <nav aria-label={es ? 'Selección de idioma' : 'Language selection'}>
-        {es ? (
-          <a href={rutaInglesa} lang="en" hreflang="en">EN</a>
-        ) : (
-          <a href={rutaEspanola} lang="es" hreflang="es">ES</a>
-        )}
+      <nav aria-label={es ? 'Selección de idioma' : en ? 'Language selection' : 'Selección d’idioma'}>
+        <a href={rutaSiguiente} lang={idiomaSiguiente} hreflang={idiomaSiguiente}>{textoSiguiente}</a>
       </nav>
-      <nav aria-label={es ? 'Búsqueda' : 'Search'}>
-        <a href={es ? '/buscar' : '/en/search'} aria-label={es ? 'Buscar en el sitio' : 'Search the site'} title={es ? 'Buscar' : 'Search'}>
+      <nav aria-label={es ? 'Búsqueda' : en ? 'Search' : 'Buscar'}>
+        <a href={es ? '/buscar' : en ? '/en/search' : '/ast/buscar'} aria-label={es ? 'Buscar en el sitio' : en ? 'Search the site' : 'Buscar nel sitiu'} title={es ? 'Buscar' : en ? 'Search' : 'Buscar'}>
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="6"></circle>
             <path d="m16 16 5 5"></path>
@@ -86,12 +126,18 @@ const rutaEspanola = Object.entries(equivalentes).find(([, inglesa]) => inglesa 
         </a>
       </nav>
     </header>
+    <script is:inline>
+      const menu = document.querySelector('body > header > details');
+      if (menu && window.matchMedia('(max-width: 600px)').matches) {
+        menu.removeAttribute('open');
+      }
+    </script>
 
     {!esInicio && pageLabel && (
-      <nav aria-label={es ? 'Migas de pan' : 'Breadcrumb'}>
+      <nav aria-label={es ? 'Migas de pan' : en ? 'Breadcrumb' : 'Migas de pan'}>
         <ol>
-          <li><a href={es ? '/' : '/en/'}>{es ? 'Inicio' : 'Home'}</a></li>
-          <li aria-current="page">{es ? pageLabel : title.replace(' | Diego García', '')}</li>
+          <li><a href={es ? '/' : en ? '/en/' : '/ast/'}>{es ? 'Inicio' : en ? 'Home' : 'Aniciu'}</a></li>
+          <li aria-current="page">{pageLabel}</li>
         </ol>
       </nav>
     )}
@@ -101,24 +147,9 @@ const rutaEspanola = Object.entries(equivalentes).find(([, inglesa]) => inglesa 
     {mostrarFooter && (
       <footer>
         <p>&copy; <strong>2026 Diego García</strong></p>
-        <p>{es ? 'Última actualización: ' : 'Last updated: '}<time datetime="2026-11-11">{es ? '11 de noviembre de 2026' : 'November 11, 2026'}</time></p>
-        <a href={es ? '/mapa-sitio' : '/en/site-map'}>{es ? 'Mapa del sitio' : 'Site map'}</a>
+        <p>{es ? 'Última actualización: ' : en ? 'Last updated: ' : 'Última actualización: '}<time datetime="2026-11-11">{es ? '11 de noviembre de 2026' : en ? 'November 11, 2026' : '11 de payares de 2026'}</time></p>
+        <a href={es ? '/mapa-sitio' : en ? '/en/site-map' : '/ast/mapa-sitiu'}>{es ? 'Mapa del sitio' : en ? 'Site map' : 'Mapa del sitiu'}</a>
       </footer>
     )}
-    <script>
-      const menu = document.querySelector('body > header > details');
-      const mobileQuery = window.matchMedia('(max-width: 600px)');
-
-      const updateMenuState = () => {
-        if (mobileQuery.matches) {
-          menu?.removeAttribute('open');
-        } else {
-          menu?.setAttribute('open', '');
-        }
-      };
-
-      updateMenuState();
-      mobileQuery.addEventListener('change', updateMenuState);
-    </script>
   </body>
 </html>

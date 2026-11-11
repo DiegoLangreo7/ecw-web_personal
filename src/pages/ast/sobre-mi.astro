@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import fotoPerfil from '../../assets/foto-perfil.jpg';
+---
+<Layout title="Sobre min | Diego García" idioma="ast">
+  <main class="sobre-mi">
+    <figure>
+      <Image src={fotoPerfil} alt="Semeya de Diego García" width={300} height={300} loading="eager" fetchpriority="high" />
+      <figcaption>
+        <h1>Diego García González</h1>
+        <p><em>Májico Qpai</em></p>
+      </figcaption>
+    </figure>
+    <article>
+      <h2>¿Quién soi?</h2>
+      <p>La mio historia nun entama delantre del resplandor asépticu d’un monitor, sinón nel claroscuro de dos mundos que respiraben al empar. Per un llau, la inmersión dixital na pantalla pequeña d’una Gameboy; pel otru, el pesu terrenal de la vida baxo la sombra d’una panera y la mirada firme del mio güelu.</p>
+      <p>Fui modeláu poles manes de los mios güelos y educáu baxo los <strong>valores de la vieya escuela</strong>. D’ellos aprendí que’l trabayu ye un arguyu fondu y la firma que dexamos nel mundu cuando facemos les coses bien.</p>
+      <p>Pa algamar esa llibertá, tomé la decisión d’estudiar <strong>Inxeniería del Software</strong> ensin tener idea d’ordenadores. Entré nun mundu de códigu y algoritmos con determinación, convirtiendo la inexperiencia nuna <strong>fame voraz por deprender</strong>.</p>
+      <p>El llugar onde toi agora ye’l resultáu d’un camín forxáu a base d’<strong>esfuerciu implacable, l’afotu de los amigos, l’amor y la busca constante de llibertá</strong>.</p>
+    </article>
+  </main>
+</Layout>

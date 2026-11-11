@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="Buscar | Diego García" idioma="ast">
+  <main class="busqueda">
+    <header><h1>Buscar</h1><p>Atopa información en toles páxines del mio sitiu.</p></header>
+    <form role="search"><label>Testu que quies buscar<input type="search" name="q" placeholder="Exemplu: Android, cine o contactu" autocomplete="off" /></label><button type="submit">Buscar</button></form>
+    <output aria-live="polite"></output><ul></ul>
+  </main>
+</Layout>
+<script>
+  const form = document.querySelector('.busqueda form');
+  const input = document.querySelector('.busqueda input');
+  const output = document.querySelector('.busqueda output');
+  const resultsList = document.querySelector('.busqueda > ul');
+  if (form instanceof HTMLFormElement && input instanceof HTMLInputElement && output instanceof HTMLOutputElement && resultsList instanceof HTMLUListElement) {
+    const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+    const renderPreview = (preview: HTMLParagraphElement, content: string, query: string) => {
+      const start = normalize(content).indexOf(query);
+      if (start < 0) {
+        preview.textContent = content;
+        return;
+      }
+      const visibleStart = Math.max(0, start - 70);
+      const match = content.slice(start, start + query.length);
+      const end = Math.min(content.length, start + query.length + 110);
+      preview.replaceChildren();
+      if (visibleStart > 0) preview.append('... ');
+      preview.append(content.slice(visibleStart, start));
+      const highlighted = document.createElement('mark');
+      highlighted.textContent = match;
+      preview.append(highlighted, content.slice(start + query.length, end));
+      if (end < content.length) preview.append(' ...');
+    };
+    const routes = ['/ast/', '/ast/sobre-mi', '/ast/formacion-trabayo', '/ast/aficiones', '/ast/contactu', '/ast/mapa-sitiu'];
+    const index = await Promise.all(routes.map(async (route) => {
+      try {
+        const response = await fetch(route);
+        if (!response.ok) return [];
+        const pageDocument = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const main = pageDocument.querySelector('main');
+        if (!main) return [];
+        const blocks = Array.from(main.querySelectorAll(':scope > section, :scope > aside, :scope > article, :scope > ul'));
+        const elements = blocks.length > 0 ? blocks : [main];
+        return elements.map((element) => {
+          const heading = element.querySelector('h2, h3, h1')?.textContent?.trim() ?? pageDocument.title;
+          const content = element.textContent?.trim() ?? '';
+          return { route, heading, text: normalize(content), content };
+        });
+      } catch {
+        return [];
+      }
+    }));
+    index.flat().forEach(({ route, heading, text, content }) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      const section = document.createElement('span');
+      const preview = document.createElement('p');
+      item.dataset.searchText = text;
+      item.dataset.preview = content;
+      link.href = route;
+      link.textContent = heading;
+      section.textContent = `Seición: ${heading}`;
+      preview.textContent = content;
+      item.append(link, section, preview);
+      item.hidden = true;
+      resultsList.append(item);
+    });
+    const results = resultsList.querySelectorAll('li');
+    const updateResults = () => {
+      const query = normalize(input.value.trim());
+      let matches = 0;
+      results.forEach((result) => {
+        if (!(result instanceof HTMLLIElement)) return;
+        const visible = query.length > 0 && normalize(result.dataset.searchText ?? '').includes(query);
+        result.hidden = !visible;
+        const preview = result.querySelector('p');
+        if (preview instanceof HTMLParagraphElement && visible) {
+          renderPreview(preview, result.dataset.preview ?? '', query);
+        }
+        if (visible) matches += 1;
+      });
+      output.textContent = query.length === 0 ? '' : matches === 0 ? 'Nun s’atopó información con esi testu.' : `${matches} resultáu(s) atopáu(os).`;
+    };
+    input.value = new URLSearchParams(window.location.search).get('q') ?? '';
+    input.addEventListener('input', updateResults);
+    form.addEventListener('submit', (event) => { event.preventDefault(); updateResults(); });
+    updateResults();
+  }
+</script>

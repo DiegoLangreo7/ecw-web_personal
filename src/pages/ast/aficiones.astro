@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import imgGrupoB from '../../assets/rally-grupo-b.jpg';
+import imgMercedes from '../../assets/mercedes-190d.jpg';
+import imgPlymouth from '../../assets/plymouth-superbird.jpg';
+import fotoCine from '../../assets/foto-cine.jpg';
+import discoEasyLover from '../../assets/disco-easy-lover.jpg';
+import discoManeater from '../../assets/disco-maneater.jpg';
+import discoEurope from '../../assets/disco-europe.jpg';
+---
+<Layout title="Aficiones | Diego García" idioma="ast">
+  <main class="aficiones">
+    <header><h1>Pasiones y cultura</h1><p>Un percorríu pol motor, la narrativa visual y les bandes sonores que marquen el mio ritmu.</p></header>
+    <section>
+      <h2>L’asfaltu</h2>
+      <p>La mio fascinación polos coches, especialmente los clásicos, ye visceral. Tou entamó cola película <em>Cars</em> y cola cultura del tuning y el skate. Crecí almirando alerones y carroceríes modificaes, entendiendo los coches como espresiones de llibertá urbana.</p>
+      <p>La tierra y la grava tamién tienen el mio respetu. Lleendes como <strong>Colin McRae</strong> y <strong>Richard Burns</strong> enseñáronme que la pasión pol motor ye una obra d’arte en formatu inxeniería.</p>
+      <ul><li><figure><Image src={imgGrupoB} alt="Coche de rally del Grupu B" width={400} height={250} /><figcaption>La bestialidá ensin filtros del Grupu B.</figcaption></figure></li><li><figure><Image src={imgMercedes} alt="Mercedes 190D clásicu" width={400} height={250} /><figcaption>Mercedes 190D: elegancia atemporal y orixe d’un suañu.</figcaption></figure></li><li><figure><Image src={imgPlymouth} alt="Plymouth Superbird" width={400} height={250} /><figcaption>El Plymouth Superbird, el rei de la pista.</figcaption></figure></li></ul>
+    </section>
+    <section>
+      <h2>La pantalla grande</h2>
+      <p>Ir al cine ye unu de los mios rituales. Tarantino camudó la mio forma d’entender los diálogos y la tensión, mientres que Kubrick y George Lucas siguen presentes na mio memoria.</p>
+      <p><em>Attack on Titan</em>, <em>Breaking Bad</em> y <em>Better Call Saul</em> son referentes de la narrativa episódica.</p>
+      <figure><Image src={fotoCine} alt="La mio semeya personal nel cine" width={350} height={350} /></figure>
+      <figure><figcaption><h3>Intro de Better Call Saul</h3></figcaption><video controls preload="metadata"><source src="/videos/intro-better-call-saul.mp4" type="video/mp4" />El to navegador nun sofita'l vídeu.</video></figure>
+    </section>
+    <section>
+      <h2>Banda sonora</h2>
+      <p>Les mios llistes de reproducción son un caos maraviellos. Disfruto de los corridos tumbados y del electrolatino, pero’l mio corazón pertenez a los sintetizadores y les caxes de ritmos.</p>
+      <p><strong>Modern Talking, Phil Collins, Dire Straits y The Police</strong> son la verdadera realeza.</p>
+      <ul><li><article><Image src={discoEasyLover} alt="Portada de Easy Lover" width={200} height={200} /><h3>Easy Lover</h3><p>Phil Collins & Philip Bailey</p><audio controls><source src="/audios/easy-lover.mp3" type="audio/mpeg" /></audio></article></li><li><article><Image src={discoManeater} alt="Portada de Maneater" width={200} height={200} /><h3>Maneater</h3><p>Daryl Hall & John Oates</p><audio controls><source src="/audios/maneater.mp3" type="audio/mpeg" /></audio></article></li><li><article><Image src={discoEurope} alt="Portada del discu de Europe" width={200} height={200} /><h3>Open Your Heart</h3><p>Europe</p><audio controls><source src="/audios/open-your-heart.mp3" type="audio/mpeg" /></audio></article></li></ul>
+    </section>
+  </main>
+</Layout>

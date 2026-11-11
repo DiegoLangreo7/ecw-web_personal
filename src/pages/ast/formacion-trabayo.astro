@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import david from '../../assets/david.jpg';
+import aitor from '../../assets/aitor.jpg';
+---
+<Layout title="Formación y trabayu | Diego García" idioma="ast">
+  <main class="formacion-trabajo">
+    <header><h1>Formación y trabayu</h1><p>Un resume de la mio trayectoria académica y profesional.</p></header>
+    <section>
+      <h2>Esperiencia llaboral</h2>
+      <article>
+        <header><h3>Desarrollador de software</h3><p>Seresco S.A.</p><p><time datetime="2026-02">Febreru de 2026</time> – <time datetime="2026-07">xunetu de 2026</time></p></header>
+        <p>Desarrollu d’aplicaciones Android natives pa soluciones de movilidá destinaes al sector industrial y l’alministración pública.</p>
+      </article>
+    </section>
+    <section>
+      <h2>Formación académica</h2>
+      <article>
+        <header><h3>Gráu n’Inxeniería Informática del Software</h3><p>Universidá d’Uviéu</p><p><time datetime="2022-09">Setiembre de 2022</time> – <time datetime="2026-07">xunetu de 2026</time></p></header>
+        <p>Formación n’inxeniería del software, con especialización en desarrollu móvil, software pa robots ya informática forense y auditoría.</p>
+        <p>Trabayu fin de grau multidisciplinar sobre’l diseñu y evaluación d’un sistema de monitorización y control de la salú de conexones en tiempu real.</p>
+      </article>
+      <article><header><h3>Máster Universitariu n’Inxeniería Web</h3><p>Universidá d’Uviéu</p><p><time datetime="2026-09">Setiembre de 2026</time> – <time datetime="2027-06">xunu de 2027</time></p></header></article>
+    </section>
+    <section>
+      <h2>Persones que m’avalen</h2>
+      <article><Image src={david} alt="David Covián Gómez" width={120} height={120} /><h3>David Covián Gómez</h3><p>Perfil profesional rellacionáu cola mio trayectoria nel desarrollu de software.</p><a href="https://www.linkedin.com/in/david-covian-gomez/" target="_blank" rel="noopener noreferrer">Ver perfil profesional</a></article>
+      <article><Image src={aitor} alt="Aitor Gómez Ogueta" width={120} height={120} /><h3>Aitor Gómez Ogueta</h3><p>Perfil profesional rellacionáu cola mio trayectoria nel desarrollu de software.</p><a href="https://www.linkedin.com/in/aitorgomezogueta/" target="_blank" rel="noopener noreferrer">Ver perfil profesional</a></article>
+    </section>
+  </main>
+</Layout>
