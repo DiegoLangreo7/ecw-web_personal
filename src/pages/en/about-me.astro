@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import fotoPerfil from '../../assets/foto-perfil.jpg';
+---
+<Layout title="About me | Diego García" idioma="en">
+  <main class="sobre-mi">
+    <figure>
+      <Image src={fotoPerfil} alt="Photograph of Diego García" width={300} height={300} />
+      <figcaption>
+        <h1>Diego García González</h1>
+        <p><em>Májico Qpai</em></p>
+      </figcaption>
+    </figure>
+    <article>
+      <h2>Who am I?</h2>
+      <p>My story does not begin in front of the aseptic glow of a monitor, but in the chiaroscuro of two worlds breathing in unison. On one side, the digital immersion of a Gameboy screen, where the black-and-white pixels of Pokémon Red taught me the first rules of adventure. On the other, the earthly weight of life beneath a granary, surrounded by the dense scent of freshly cut grass and under my grandfather's unshakable gaze.</p>
+      <p>I was shaped by my grandparents' hands, educated under the protection of <strong>old-school values</strong>. From them I learned that work is not a mere toll, but a deep source of pride; the mark one leaves on the world when things are done well. It was precisely in those years, in the breeze of Berbes, that my imagination was captivated forever by my grandfather's Mercedes 190. That machine was not just engine and metal; it was the materialisation of what silent and honest effort could build. That day I made a pact with myself: I would trace my own path through creativity until I held the keys to my life, and owning a Mercedes would be another fruit of perseverance.</p>
+      <p>But destiny rarely offers straight lines. To reach that freedom, I made a decision bordering on madness: to face the monumental challenge of studying <strong>Software Engineering</strong> without the slightest idea about computers, simply because I had never had one. I entered a world of code and algorithms empty-handed, but with the determination of someone who knows there is no safety net. I handled each concept, line, and error as I had always done in the countryside, turning inexperience into a <strong>voracious hunger to learn</strong>.</p>
+      <p>Where I am now is not the result of chance or a providential star. It is the result of a path without luck sitting in the co-driver's seat. It is a journey forged through <strong>relentless effort, the warmth of friends, the engine of love, and the tireless search for freedom</strong>. I understood that engineering and creativity are not opposing worlds, but the tools I chose to write my own story, making sure that one day the ending returns me exactly where it all began.</p>
+    </article>
+  </main>
+</Layout>

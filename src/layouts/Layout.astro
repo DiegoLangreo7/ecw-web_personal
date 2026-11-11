@@ -1,32 +1,90 @@
 ---
 import '../styles/global.css';
-const { title, mostrarFooter = true } = Astro.props;
+const { title, mostrarFooter = true, idioma = 'es' } = Astro.props;
+const es = idioma === 'es';
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const paginas = {
+  '/sobre-mi': 'Sobre mí',
+  '/formacion-trabajo': 'Experiencia',
+  '/aficiones': 'Aficiones',
+  '/contacto': 'Contacto',
+  '/mapa-sitio': 'Mapa del sitio',
+  '/en/about-me': 'About me',
+  '/en/experience': 'Experience',
+  '/en/interests': 'Interests',
+  '/en/contact': 'Contact',
+  '/en/site-map': 'Site map'
+};
+const pageLabel = paginas[pathname as keyof typeof paginas];
+const esInicio = pathname === '/' || pathname === '/en/';
+const equivalentes = {
+  '/': '/en/',
+  '/sobre-mi': '/en/about-me',
+  '/formacion-trabajo': '/en/experience',
+  '/aficiones': '/en/interests',
+  '/contacto': '/en/contact',
+  '/mapa-sitio': '/en/site-map'
+};
+const rutaInglesa = equivalentes[pathname as keyof typeof equivalentes] ?? '/en/';
+const rutaEspanola = Object.entries(equivalentes).find(([, inglesa]) => inglesa === pathname)?.[0] ?? '/';
 ---
-<html lang="es">
+<html lang={idioma}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <title>{title}</title>
-    <meta name="description" content="Web personal de Diego García." />
+    <meta name="description" content={es ? 'Web personal de Diego García.' : 'Diego García personal website.'} />
+    <link rel="alternate" hreflang="es" href={es ? pathname : rutaEspanola} />
+    <link rel="alternate" hreflang="en" href={es ? rutaInglesa : pathname} />
+    <link rel="alternate" hreflang="x-default" href="/" />
   </head>
   <body>
     <header>
       <nav aria-label="Navegación principal">
-        <a href="/">Inicio</a>
-        <a href="/sobre-mi">Sobre mí</a>        
-        <a href="/formacion-trabajo">Experiencia</a>
-        <a href="/aficiones">Aficiones</a>
-        <a href="/el-camino">El Camino</a>
-        <a href="/contacto">Contacto</a>
+        {es ? (
+          <>
+            <a href="/">Inicio</a>
+            <a href="/sobre-mi">Sobre mí</a>
+            <a href="/formacion-trabajo">Experiencia</a>
+            <a href="/aficiones">Aficiones</a>
+            <a href="/contacto">Contacto</a>
+          </>
+        ) : (
+          <>
+            <a href="/en/">Home</a>
+            <a href="/en/about-me">About me</a>
+            <a href="/en/experience">Experience</a>
+            <a href="/en/interests">Interests</a>
+            <a href="/en/contact">Contact</a>
+          </>
+        )}
+      </nav>
+      <nav aria-label={es ? 'Selección de idioma' : 'Language selection'}>
+        {es ? (
+          <a href={rutaInglesa} lang="en" hreflang="en">English</a>
+        ) : (
+          <a href={rutaEspanola} lang="es" hreflang="es">Español</a>
+        )}
       </nav>
     </header>
-    
-    <slot /> 
-    
+
+    {!esInicio && pageLabel && (
+      <nav aria-label={es ? 'Migas de pan' : 'Breadcrumb'}>
+        <ol>
+          <li><a href={es ? '/' : '/en/'}>{es ? 'Inicio' : 'Home'}</a></li>
+          <li aria-current="page">{es ? pageLabel : title.replace(' | Diego García', '')}</li>
+        </ol>
+      </nav>
+    )}
+
+    <slot />
+
     {mostrarFooter && (
       <footer>
         <p>&copy; <strong>2026 Diego García</strong></p>
+        <p>{es ? 'Última actualización: ' : 'Last updated: '}<time datetime="2026-11-11">{es ? '11 de noviembre de 2026' : 'November 11, 2026'}</time></p>
+        <a href={es ? '/mapa-sitio' : '/en/site-map'}>{es ? 'Mapa del sitio' : 'Site map'}</a>
       </footer>
     )}
   </body>
