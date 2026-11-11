@@ -90,9 +90,7 @@ import Layout from '../../layouts/Layout.astro';
       });
       output.textContent = query.length === 0 ? '' : matches === 0 ? 'Nun s’atopó información con esi testu.' : `${matches} resultáu(s) atopáu(os).`;
     };
-    input.value = new URLSearchParams(window.location.search).get('q') ?? '';
     input.addEventListener('input', updateResults);
     form.addEventListener('submit', (event) => { event.preventDefault(); updateResults(); });
-    updateResults();
   }
 </script>

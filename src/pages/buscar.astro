@@ -169,17 +169,11 @@ import Layout from '../layouts/Layout.astro';
           : `${matches} resultado(s) encontrado(s).`;
     };
 
-    // Soporte para búsqueda por URL (ej. ?q=término)
-    input.value = new URLSearchParams(window.location.search).get('q') ?? '';
-    
     // Event listeners para buscar en tiempo real al escribir y al enviar el formulario
     input.addEventListener('input', updateResults);
     form.addEventListener('submit', (event) => {
       event.preventDefault(); // Evitamos que la página se recargue
       updateResults();
     });
-    
-    // Ejecutamos una vez al cargar por si hay un parámetro 'q' en la URL
-    updateResults();
   }
 </script>

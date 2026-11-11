@@ -134,12 +134,10 @@ import Layout from '../../layouts/Layout.astro';
           : `${matches} result(s) found.`;
     };
 
-    input.value = new URLSearchParams(window.location.search).get('q') ?? '';
     input.addEventListener('input', updateResults);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       updateResults();
     });
-    updateResults();
   }
 </script>
