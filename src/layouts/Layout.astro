@@ -9,11 +9,13 @@ const paginas = {
   '/aficiones': 'Aficiones',
   '/contacto': 'Contacto',
   '/mapa-sitio': 'Mapa del sitio',
+  '/buscar': 'Buscar',
   '/en/about-me': 'About me',
   '/en/experience': 'Experience',
   '/en/interests': 'Interests',
   '/en/contact': 'Contact',
-  '/en/site-map': 'Site map'
+  '/en/site-map': 'Site map',
+  '/en/search': 'Search'
 };
 const pageLabel = paginas[pathname as keyof typeof paginas];
 const esInicio = pathname === '/' || pathname === '/en/';
@@ -23,7 +25,8 @@ const equivalentes = {
   '/formacion-trabajo': '/en/experience',
   '/aficiones': '/en/interests',
   '/contacto': '/en/contact',
-  '/mapa-sitio': '/en/site-map'
+  '/mapa-sitio': '/en/site-map',
+  '/buscar': '/en/search'
 };
 const rutaInglesa = equivalentes[pathname as keyof typeof equivalentes] ?? '/en/';
 const rutaEspanola = Object.entries(equivalentes).find(([, inglesa]) => inglesa === pathname)?.[0] ?? '/';
@@ -41,31 +44,46 @@ const rutaEspanola = Object.entries(equivalentes).find(([, inglesa]) => inglesa 
   </head>
   <body>
     <header>
-      <nav aria-label="Navegación principal">
-        {es ? (
-          <>
-            <a href="/">Inicio</a>
-            <a href="/sobre-mi">Sobre mí</a>
-            <a href="/formacion-trabajo">Experiencia</a>
-            <a href="/aficiones">Aficiones</a>
-            <a href="/contacto">Contacto</a>
-          </>
-        ) : (
-          <>
-            <a href="/en/">Home</a>
-            <a href="/en/about-me">About me</a>
-            <a href="/en/experience">Experience</a>
-            <a href="/en/interests">Interests</a>
-            <a href="/en/contact">Contact</a>
-          </>
-        )}
-      </nav>
+      <details open>
+        <summary aria-label={es ? 'Abrir menú de navegación' : 'Open navigation menu'} title={es ? 'Menú' : 'Menu'}>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </summary>
+        <nav aria-label={es ? 'Navegación principal' : 'Main navigation'}>
+          {es ? (
+            <>
+              <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Inicio</a>
+              <a href="/sobre-mi" aria-current={pathname === '/sobre-mi' ? 'page' : undefined}>Sobre mí</a>
+              <a href="/formacion-trabajo" aria-current={pathname === '/formacion-trabajo' ? 'page' : undefined}>Experiencia</a>
+              <a href="/aficiones" aria-current={pathname === '/aficiones' ? 'page' : undefined}>Aficiones</a>
+              <a href="/contacto" aria-current={pathname === '/contacto' ? 'page' : undefined}>Contacto</a>
+            </>
+          ) : (
+            <>
+              <a href="/en/" aria-current={pathname === '/en' ? 'page' : undefined}>Home</a>
+              <a href="/en/about-me" aria-current={pathname === '/en/about-me' ? 'page' : undefined}>About me</a>
+              <a href="/en/experience" aria-current={pathname === '/en/experience' ? 'page' : undefined}>Experience</a>
+              <a href="/en/interests" aria-current={pathname === '/en/interests' ? 'page' : undefined}>Interests</a>
+              <a href="/en/contact" aria-current={pathname === '/en/contact' ? 'page' : undefined}>Contact</a>
+            </>
+          )}
+        </nav>
+      </details>
       <nav aria-label={es ? 'Selección de idioma' : 'Language selection'}>
         {es ? (
-          <a href={rutaInglesa} lang="en" hreflang="en">English</a>
+          <a href={rutaInglesa} lang="en" hreflang="en">EN</a>
         ) : (
-          <a href={rutaEspanola} lang="es" hreflang="es">Español</a>
+          <a href={rutaEspanola} lang="es" hreflang="es">ES</a>
         )}
+      </nav>
+      <nav aria-label={es ? 'Búsqueda' : 'Search'}>
+        <a href={es ? '/buscar' : '/en/search'} aria-label={es ? 'Buscar en el sitio' : 'Search the site'} title={es ? 'Buscar' : 'Search'}>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="6"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+        </a>
       </nav>
     </header>
 
@@ -87,5 +105,20 @@ const rutaEspanola = Object.entries(equivalentes).find(([, inglesa]) => inglesa 
         <a href={es ? '/mapa-sitio' : '/en/site-map'}>{es ? 'Mapa del sitio' : 'Site map'}</a>
       </footer>
     )}
+    <script>
+      const menu = document.querySelector('body > header > details');
+      const mobileQuery = window.matchMedia('(max-width: 600px)');
+
+      const updateMenuState = () => {
+        if (mobileQuery.matches) {
+          menu?.removeAttribute('open');
+        } else {
+          menu?.setAttribute('open', '');
+        }
+      };
+
+      updateMenuState();
+      mobileQuery.addEventListener('change', updateMenuState);
+    </script>
   </body>
 </html>

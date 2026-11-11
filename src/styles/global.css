@@ -47,26 +47,58 @@ h1, h2, h3, h4 { font-family: 'Geist', system-ui, -apple-system, sans-serif; col
    ========================================================================== */
 
 /* --- 3.1 Cabecera de Navegación (Nav Bar) --- */
-body > header { background-color: var(--color-cabecera); color: #E2E8F0; padding: 1.2rem 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
-body > header nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 3rem; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
-body > header > nav[aria-label="Selección de idioma"], body > header > nav[aria-label="Language selection"] { gap: 0.6rem; margin-top: 0.8rem; padding: 0.45rem 0.8rem; width: fit-content; border: 1px solid rgba(226, 232, 240, 0.35); border-radius: 999px; background-color: rgba(255, 255, 255, 0.08); color: #E2E8F0; font-size: 0.8rem; }
+body > header { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.75rem; background-color: var(--color-cabecera); color: #E2E8F0; padding: 0.7rem max(1rem, calc((100% - 1200px) / 2)); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+body > header nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: clamp(0.8rem, 2vw, 2rem); margin: 0; }
+body > header > details { display: contents; }
+body > header > details > summary { display: none; }
+body > header > details > nav[aria-label="Navegación principal"], body > header > details > nav[aria-label="Main navigation"] { flex: 1; grid-column: 1; }
+body > header > nav[aria-label="Selección de idioma"], body > header > nav[aria-label="Language selection"] { grid-column: 2; }
+body > header > nav[aria-label="Selección de idioma"], body > header > nav[aria-label="Language selection"] { flex: 0 0 auto; gap: 0.25rem; padding: 0.25rem 0.45rem; border: 1px solid rgba(226, 232, 240, 0.35); border-radius: 999px; background-color: transparent; color: #E2E8F0; font-size: 0.75rem; }
 body > header > nav[aria-label="Selección de idioma"] span, body > header > nav[aria-label="Language selection"] span { color: #CBD5E1; background-color: inherit; font-size: 0.75rem; letter-spacing: 0.4px; }
-body > header > nav[aria-label="Selección de idioma"] a, body > header > nav[aria-label="Language selection"] a { padding: 0.1rem 0.35rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.4px; }
+body > header > nav[aria-label="Selección de idioma"] a, body > header > nav[aria-label="Language selection"] a { padding: 0.1rem 0.25rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2px; }
+body > header > nav[aria-label="Búsqueda"], body > header > nav[aria-label="Search"] { flex: 0 0 auto; grid-column: 3; gap: 0; }
+body > header > nav[aria-label="Búsqueda"] a, body > header > nav[aria-label="Search"] a { padding: 0.25rem; }
+body > header > nav[aria-label="Búsqueda"] svg, body > header > nav[aria-label="Search"] svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 body > header a { color: #E2E8F0; background-color: inherit; text-decoration: none; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.8px; padding: 0.4rem 0; position: relative; transition: color 0.3s ease; }
 body > header a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--color-acento); transition: width 0.3s ease-in-out; border-radius: 2px; }
+body > header a[aria-current="page"] { color: #E2E8F0; }
+body > header a[aria-current="page"]::after { width: 100%; }
 body > header a:hover, body > header a:active { color: white; background-color: inherit; }
 body > header a:hover::after { width: 100%; }
 body > header a:focus-visible { outline: 2px dashed var(--color-acento); outline-offset: 6px; border-radius: 4px; color: white; background-color: inherit; }
+body > header summary { cursor: pointer; list-style: none; }
+body > header summary::-webkit-details-marker { display: none; }
+body > header summary svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
 /* --- 3.2 Pie de Página (Footer) --- */
-body > footer { background-color: var(--color-cabecera); color: #E2E8F0; text-align: center; padding: 0.8rem 1rem; font-size: 0.85rem; font-weight: 400; border-top: 1px solid rgba(255, 255, 255, 0.1); }
-body > footer a { color: #E2E8F0; background-color: inherit; margin-left: 1rem; }
+body > footer { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.35rem 1.25rem; background-color: var(--color-cabecera); color: #E2E8F0; text-align: center; padding: 0.65rem 1rem; font-size: 0.8rem; font-weight: 400; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+body > footer p { margin: 0; }
+body > footer a { color: #E2E8F0; background-color: transparent; margin-left: 0; }
 
 /* --- 3.3 Migas de pan --- */
 body > nav { max-width: 1000px; width: 100%; margin: 0 auto; padding: 1rem 1.5rem 0; }
 body > nav ol { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; font-size: 0.9rem; }
 body > nav li + li::before { content: '/'; margin-right: 0.5rem; color: #64748b; }
 body > nav a { color: var(--color-primario); background-color: #F6F5F2; }
+
+/* --- 3.4 Buscador --- */
+.busqueda > form { display: flex; align-items: end; gap: 0.75rem; max-width: 700px; margin: 0 auto 1rem; padding: 1.5rem; background-color: white; color: var(--color-texto); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+.busqueda > form label { display: flex; flex: 1; flex-direction: column; gap: 0.4rem; font-weight: 600; }
+.busqueda > form input { width: 100%; padding: 0.7rem 0.8rem; color: var(--color-texto); background-color: #F6F5F2; border: 1px solid #CBD5E1; border-radius: 6px; font: inherit; }
+.busqueda > form input:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 2px; }
+.busqueda > form button { padding: 0.7rem 1rem; color: white; background-color: var(--color-primario); border: 1px solid var(--color-primario); border-radius: 6px; cursor: pointer; font: inherit; font-weight: 600; }
+.busqueda > form button:hover, .busqueda > form button:focus-visible { background-color: var(--color-acento); border-color: var(--color-acento); }
+.busqueda > output { display: block; min-height: 1.5rem; margin: 0 auto 1rem; max-width: 700px; color: #475569; background-color: inherit; }
+.busqueda > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 700px; margin: 0 auto; list-style: none; }
+.busqueda > ul li { padding: 1.25rem; background-color: white; color: var(--color-texto); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+.busqueda > ul li a { display: block; color: var(--color-primario); background-color: inherit; font-weight: 700; }
+.busqueda > ul li span { display: block; margin-top: 0.4rem; color: #475569; background-color: inherit; font-size: 0.9rem; }
+.busqueda > ul li p { margin-top: 0.75rem; color: #64748b; background-color: inherit; font-size: 0.85rem; line-height: 1.5; }
+.busqueda > ul li mark { padding: 0 0.1em; color: inherit; background-color: inherit; text-decoration: underline 2px var(--color-acento); text-underline-offset: 0.15em; font-weight: 700; }
+@media (max-width: 600px) {
+  .busqueda > form { align-items: stretch; flex-direction: column; }
+  .busqueda > ul { grid-template-columns: 1fr; }
+}
 
 /* --- 3.3 Contenedor Principal (Layout Main) --- */
 main { flex: 1; }
@@ -143,7 +175,7 @@ main > ol li > article,
 .contacto h2 { color: var(--color-primario); background-color: inherit; margin-bottom: 0.5rem; font-size: 1.5rem; }
 .contacto p { color: #475569; background-color: inherit; font-size: 0.95rem; }
 .contacto span { font-size: 3rem; margin-bottom: 1rem; color: inherit; background-color: inherit; }
-.contacto > aside, .contacto > section { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid #e2e8f0; }
+.contacto > aside, .contacto > section { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid #e2e8f0; overflow-anchor: none; }
 .contacto > aside h2, .contacto > section h2 { color: var(--color-primario); background-color: inherit; font-size: 1.5rem; margin-bottom: 0.75rem; }
 .contacto > aside p, .contacto > section p { margin-bottom: 1rem; }
 .contacto > section article { display: grid; grid-template-columns: 120px 1fr; column-gap: 1.25rem; align-items: center; padding: 1.25rem; background-color: white; color: var(--color-texto); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
@@ -157,6 +189,14 @@ main > ol li > article,
 .contacto summary { color: var(--color-primario); background-color: #F6F5F2; cursor: pointer; font-weight: 700; }
 .contacto details p { margin: 0.75rem 0 0; padding-right: 1rem; }
 @media (max-width: 600px) {
+  body > header { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.5rem; padding: 0.65rem 0.75rem; }
+  body > header > details { display: contents; }
+  body > header > details > summary { display: flex; grid-column: 1; grid-row: 1; align-items: center; width: max-content; padding: 0.25rem; }
+  body > header > details > nav[aria-label="Navegación principal"], body > header > details > nav[aria-label="Main navigation"] { display: flex; grid-column: 1 / -1; grid-row: 2; align-items: flex-start; flex-direction: column; gap: 0; width: 100%; max-height: 0; padding: 0; overflow: hidden; opacity: 0; visibility: hidden; border-top: 1px solid transparent; transition: max-height 0.25s ease, opacity 0.2s ease, padding 0.25s ease; }
+  body > header > details[open] > nav[aria-label="Navegación principal"], body > header > details[open] > nav[aria-label="Main navigation"] { max-height: 20rem; padding: 0.5rem 0; opacity: 1; visibility: visible; border-top-color: rgba(226, 232, 240, 0.2); }
+  body > header > details[open] > nav[aria-label="Navegación principal"] a, body > header > details[open] > nav[aria-label="Main navigation"] a { width: 100%; }
+  body > header > nav[aria-label="Selección de idioma"], body > header > nav[aria-label="Language selection"], body > header > nav[aria-label="Búsqueda"], body > header > nav[aria-label="Search"] { align-self: center; grid-row: 1; }
+  body > footer { flex-direction: column; gap: 0.25rem; padding: 0.65rem 0.75rem; }
   .contacto > section article { grid-template-columns: 1fr; text-align: center; }
   .contacto > section article img { grid-row: auto; margin: 0 auto 1rem; }
 }

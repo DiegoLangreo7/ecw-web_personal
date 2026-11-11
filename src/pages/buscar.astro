@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Buscar | Diego García">
+  <main class="busqueda">
+    <header>
+      <h1>Buscar</h1>
+      <p>Encuentra información en todas las páginas de mi sitio.</p>
+    </header>
+
+    <form role="search">
+      <label>Texto que quieres buscar
+        <input type="search" name="q" placeholder="Ejemplo: Android, cine o contacto" autocomplete="off" />
+      </label>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <output aria-live="polite"></output>
+    <ul></ul>
+  </main>
+</Layout>
+
+<script>
+  const form = document.querySelector('.busqueda form');
+  const input = document.querySelector('.busqueda input');
+  const output = document.querySelector('.busqueda output');
+  const resultsList = document.querySelector('.busqueda > ul');
+
+  if (form instanceof HTMLFormElement && input instanceof HTMLInputElement && output instanceof HTMLOutputElement && resultsList instanceof HTMLUListElement) {
+    const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+    const renderPreview = (preview: HTMLParagraphElement, content: string, query: string) => {
+      const characters = Array.from(content);
+      const normalizedCharacters = characters.map((character) => normalize(character));
+      const normalizedContent = normalizedCharacters.join('');
+      const matchPosition = normalizedContent.indexOf(query);
+
+      if (matchPosition < 0) {
+        preview.textContent = content;
+        return;
+      }
+
+      const offsets = normalizedCharacters.reduce<number[]>((values, character, index) => {
+        values.push((values[index - 1] ?? 0) + character.length);
+        return values;
+      }, []);
+      const startCharacter = offsets.findIndex((offset) => offset > matchPosition);
+      const endPosition = matchPosition + query.length;
+      const endCharacter = offsets.findIndex((offset) => offset >= endPosition) + 1;
+      const originalStart = characters.slice(0, startCharacter).join('').length;
+      const originalEnd = originalStart;
+      const originalMatchEnd = characters.slice(0, endCharacter).join('').length;
+
+      const start = Math.max(0, originalEnd - 70);
+      const end = Math.min(content.length, originalMatchEnd + 110);
+      const before = content.slice(start, originalEnd);
+      const match = content.slice(originalEnd, originalMatchEnd);
+      const after = content.slice(originalMatchEnd, end);
+
+      preview.replaceChildren();
+      if (start > 0) preview.append('... ');
+      preview.append(before);
+      const highlighted = document.createElement('mark');
+      highlighted.textContent = match;
+      preview.append(highlighted, after);
+      if (end < content.length) preview.append(' ...');
+    };
+    const routes = ['/', '/sobre-mi', '/formacion-trabajo', '/aficiones', '/contacto', '/mapa-sitio'];
+    const index = await Promise.all(routes.map(async (route) => {
+      try {
+        const response = await fetch(route);
+        if (!response.ok) return [];
+        const pageDocument = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const main = pageDocument.querySelector('main');
+        if (!main) return [];
+        const blocks = Array.from(main.querySelectorAll(':scope > section, :scope > aside, :scope > article, :scope > ul'));
+        const elements = blocks.length > 0 ? blocks : [main];
+
+        return elements.map((element) => {
+          const heading = element.querySelector('h2, h3, h1')?.textContent?.trim() ?? pageDocument.title;
+          const content = element.textContent?.trim() ?? '';
+          return { route, heading, text: normalize(content), content };
+        });
+      } catch {
+        return [];
+      }
+    }));
+
+    index.flat().forEach(({ route, heading, text, content }) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      const section = document.createElement('span');
+      const preview = document.createElement('p');
+      item.dataset.searchText = text;
+      item.dataset.preview = content;
+      link.href = route;
+      link.textContent = heading;
+      section.textContent = `Sección: ${heading}`;
+      preview.textContent = content;
+      item.append(link, section, preview);
+      item.hidden = true;
+      resultsList.append(item);
+    });
+
+    const results = resultsList.querySelectorAll('li');
+    const updateResults = () => {
+      const query = normalize(input.value.trim());
+      let matches = 0;
+
+      results.forEach((result) => {
+        if (!(result instanceof HTMLLIElement)) return;
+        const searchableText = normalize(result.dataset.searchText ?? '');
+        const originalText = result.dataset.preview ?? '';
+        const visible = query.length > 0 && searchableText.includes(query);
+        result.hidden = !visible;
+        const preview = result.querySelector('p');
+        if (preview instanceof HTMLParagraphElement && visible) {
+          renderPreview(preview, originalText, query);
+        }
+        if (visible) matches += 1;
+      });
+
+      output.textContent = query.length === 0
+        ? ''
+        : matches === 0
+          ? 'No se ha encontrado información con ese texto.'
+          : `${matches} resultado(s) encontrado(s).`;
+    };
+
+    input.value = new URLSearchParams(window.location.search).get('q') ?? '';
+    input.addEventListener('input', updateResults);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      updateResults();
+    });
+    updateResults();
+  }
+</script>
