@@ -11,6 +11,7 @@
       4.3. El Camino
       4.4. Aficiones
       4.5. Contacto
+      4.6. Formación y trabajo
    ========================================================================== */
 
 
@@ -156,5 +157,19 @@ main > ol li > article,
 .contacto h2 { color: var(--color-primario); background-color: transparent; margin-bottom: 0.5rem; font-size: 1.5rem; }
 .contacto p { color: #475569; background-color: transparent; font-size: 0.95rem; }
 .contacto span { font-size: 3rem; margin-bottom: 1rem; color: inherit; background-color: transparent; }
-.contacto ul { display: flex; flex-wrap: wrap; justify-content: center; }
-.contacto ul li { flex: 1 1 280px; max-width: 310px; width: 100%; }
+
+/* --- 4.6. VISTA: FORMACIÓN Y TRABAJO --- */
+.formacion-trabajo > section { margin-bottom: 3rem; }
+.formacion-trabajo h2 { color: var(--color-acento); background-color: transparent; font-size: 2rem; margin-bottom: 1rem; }
+.formacion-trabajo article { background-color: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); padding: 2rem; margin-bottom: 1.5rem; }
+.formacion-trabajo article:last-child { margin-bottom: 0; }
+.formacion-trabajo article header { margin-bottom: 1.5rem; }
+.formacion-trabajo h3 { color: var(--color-primario); background-color: transparent; font-size: 1.4rem; margin-bottom: 0.25rem; }
+.formacion-trabajo h4 { color: var(--color-primario); background-color: transparent; font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+.formacion-trabajo article p { margin-bottom: 1rem; }
+.formacion-trabajo article p:last-child { margin-bottom: 0; }
+.formacion-trabajo article header p:last-child { color: #64748b; font-size: 0.9rem; margin-bottom: 0; }
+.formacion-trabajo article ul { grid-template-columns: 1fr; gap: 0.5rem; margin: 0 0 1rem; padding-left: 1.5rem; list-style: disc; }
+@media (max-width: 600px) {
+  .formacion-trabajo article { padding: 1.5rem; }
+}
