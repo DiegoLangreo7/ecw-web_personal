@@ -32,14 +32,15 @@ import Layout from '../../layouts/Layout.astro';
       preview.append(highlighted, content.slice(start + query.length, end));
       if (end < content.length) preview.append(' ...');
     };
-    const routes = ['/ast/', '/ast/sobre-mi', '/ast/formacion-trabayo', '/ast/aficiones', '/ast/contactu', '/ast/mapa-sitiu'];
+    const routes = ['/ast/', '/ast/sobre-mi', '/ast/formacion-trabayo', '/ast/aficiones', '/ast/contactu', '/ast/mapa-sitiu', '/ast/ayuda'];
     const viewNames: Record<string, string> = {
       '/ast/': 'Aniciu',
       '/ast/sobre-mi': 'Sobre min',
       '/ast/formacion-trabayo': 'Esperiencia',
       '/ast/aficiones': 'Aficiones',
       '/ast/contactu': 'Contactu',
-      '/ast/mapa-sitiu': 'Mapa del sitiu'
+      '/ast/mapa-sitiu': 'Mapa del sitiu',
+      '/ast/ayuda': 'Ayuda'
     };
     const index = await Promise.all(routes.map(async (route) => {
       try {

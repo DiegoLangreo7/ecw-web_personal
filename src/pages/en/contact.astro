@@ -1,5 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import outlook from '../../assets/outlook.jpg';
+import linkedin from '../../assets/linkedin.jpg';
+import github from '../../assets/github.jpg';
 ---
 <Layout title="Contact | Diego García" idioma="en">
   <main class="contacto">
@@ -8,24 +12,9 @@ import Layout from '../../layouts/Layout.astro';
       <p>Would you like to get in touch? You can find me here.</p>
     </header>
     <ul>
-      <li><a href="mailto:uo294255@uniovi.es"><span aria-hidden="true">✉️</span><h2>Email</h2><p>Start a conversation</p></a></li>
-      <li><a href="https://es.linkedin.com/in/diegolangreo" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💼</span><h2>LinkedIn</h2><p>My professional profile</p></a></li>
-      <li><a href="https://github.com/DiegoLangreo7" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💻</span><h2>GitHub</h2><p>Explore my code</p></a></li>
+      <li><a href="mailto:uo294255@uniovi.es"><span aria-hidden="true"><Image src={outlook} alt="" width={48} height={48} /></span><h2>Email</h2><p>Start a conversation</p></a></li>
+      <li><a href="https://es.linkedin.com/in/diegolangreo" target="_blank" rel="noopener noreferrer"><span aria-hidden="true"><Image src={linkedin} alt="" width={48} height={48} /></span><h2>LinkedIn</h2><p>My professional profile</p></a></li>
+      <li><a href="https://github.com/DiegoLangreo7" target="_blank" rel="noopener noreferrer"><span aria-hidden="true"><Image src={github} alt="" width={48} height={48} /></span><h2>GitHub</h2><p>Explore my code</p></a></li>
     </ul>
-    <aside>
-      <h2>How can I help?</h2>
-      <details>
-        <summary>Which channel should I use?</summary>
-        <p>Use email for direct enquiries and LinkedIn for professional matters or collaboration proposals.</p>
-      </details>
-      <details>
-        <summary>Where can I see your work?</summary>
-        <p>GitHub contains a selection of my projects, while LinkedIn shows my professional background.</p>
-      </details>
-      <details>
-        <summary>How can I request more information?</summary>
-        <p>You can contact me directly through the email link on this page.</p>
-      </details>
-    </aside>
   </main>
 </Layout>

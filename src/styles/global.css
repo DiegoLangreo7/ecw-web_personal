@@ -48,7 +48,7 @@ h1, h2, h3, h4 { font-family: 'Geist', system-ui, -apple-system, sans-serif; col
    ========================================================================== */
 
 /* --- 3.1 Cabecera de Navegación (Nav Bar) --- */
-body > header { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.75rem; min-height: 3.75rem; background-color: var(--color-cabecera); color: #E2E8F0; padding: 0.7rem max(1rem, calc((100% - 1200px) / 2)); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+body > header { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 0.75rem; min-height: 3.75rem; background-color: var(--color-cabecera); color: #E2E8F0; padding: 0.7rem max(1rem, calc((100% - 1200px) / 2)); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
 body > header nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: clamp(0.8rem, 2vw, 2rem); margin: 0; }
 body > header > details { display: contents; }
 body > header > details > summary { display: none; }
@@ -60,6 +60,9 @@ body > header > nav[aria-label="Selección de idioma"] a, body > header > nav[ar
 body > header > nav[aria-label="Búsqueda"], body > header > nav[aria-label="Search"], body > header > nav[aria-label="Buscar"] { flex: 0 0 auto; grid-column: 3; gap: 0; }
 body > header > nav[aria-label="Búsqueda"] a, body > header > nav[aria-label="Search"] a, body > header > nav[aria-label="Buscar"] a { padding: 0.25rem; }
 body > header > nav[aria-label="Búsqueda"] svg, body > header > nav[aria-label="Search"] svg, body > header > nav[aria-label="Buscar"] svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+body > header > nav[aria-label="Ayuda"], body > header > nav[aria-label="Help"] { flex: 0 0 auto; grid-column: 4; gap: 0; }
+body > header > nav[aria-label="Ayuda"] a, body > header > nav[aria-label="Help"] a { padding: 0.25rem; }
+body > header > nav[aria-label="Ayuda"] svg, body > header > nav[aria-label="Help"] svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 body > header a { color: #E2E8F0; background-color: inherit; text-decoration: none; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.8px; padding: 0.4rem 0; position: relative; transition: color 0.3s ease; }
 body > header a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--color-acento); transition: width 0.3s ease-in-out; border-radius: 2px; }
 body > header a[aria-current="page"] { color: #E2E8F0; }
@@ -176,27 +179,29 @@ main > ol li > article,
 .contacto h2 { color: var(--color-primario); background-color: inherit; margin-bottom: 0.5rem; font-size: 1.5rem; }
 .contacto p { color: #475569; background-color: inherit; font-size: 0.95rem; }
 .contacto span { font-size: 3rem; margin-bottom: 1rem; color: inherit; background-color: inherit; }
-.contacto > aside, .contacto > section { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid #e2e8f0; overflow-anchor: none; }
-.contacto > aside h2, .contacto > section h2 { color: var(--color-primario); background-color: inherit; font-size: 1.5rem; margin-bottom: 0.75rem; }
-.contacto > aside p, .contacto > section p { margin-bottom: 1rem; }
+.contacto span img { width: 3rem; height: 3rem; object-fit: cover; border-radius: 6px; }
+.contacto > aside, .contacto > section, .ayuda > section { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid #e2e8f0; overflow-anchor: none; }
+.ayuda, .ayuda > section, .ayuda details, .ayuda summary, .ayuda details p { width: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.contacto > aside h2, .contacto > section h2, .ayuda > section h2 { color: var(--color-primario); background-color: inherit; font-size: 1.5rem; margin-bottom: 0.75rem; }
+.contacto > aside p, .contacto > section p, .ayuda > section p { margin-bottom: 1rem; }
 .contacto > section article { display: grid; grid-template-columns: 120px 1fr; column-gap: 1.25rem; align-items: center; padding: 1.25rem; background-color: white; color: var(--color-texto); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
 .contacto > section article + article { margin-top: 1.5rem; }
 .contacto > section article img { grid-row: span 3; width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 3px solid var(--color-fondo); }
 .contacto > section h3 { color: var(--color-primario); background-color: inherit; font-size: 1.1rem; margin-bottom: 0.4rem; }
 .contacto > section article p { margin-bottom: 0.75rem; }
 .contacto > section a { color: var(--color-acento); background-color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
-.contacto details { border-top: 1px solid #e2e8f0; padding: 1rem 0; }
-.contacto details:last-child { border-bottom: 1px solid #e2e8f0; }
-.contacto summary { color: var(--color-primario); background-color: #F6F5F2; cursor: pointer; font-weight: 700; }
-.contacto details p { margin: 0.75rem 0 0; padding-right: 1rem; }
+.contacto details, .ayuda details { border-top: 1px solid #e2e8f0; padding: 1rem 0; }
+.contacto details:last-child, .ayuda details:last-child { border-bottom: 1px solid #e2e8f0; }
+.contacto summary, .ayuda summary { color: var(--color-primario); background-color: #F6F5F2; cursor: pointer; font-weight: 700; }
+.contacto details p, .ayuda details p { margin: 0.75rem 0 0; padding-right: 1rem; }
 @media (max-width: 600px) {
-  body > header { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.5rem; padding: 0.65rem 0.75rem; }
+  body > header { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 0.5rem; padding: 0.65rem 0.75rem; }
   body > header > details { display: contents; }
   body > header > details > summary { display: flex; grid-column: 1; grid-row: 1; align-items: center; width: max-content; padding: 0.25rem; }
   body > header > details > nav[aria-label="Navegación principal"], body > header > details > nav[aria-label="Main navigation"] { display: none; grid-column: 1 / -1; grid-row: 2; align-items: flex-start; flex-direction: column; gap: 0; width: 100%; }
   body > header > details[open] > nav[aria-label="Navegación principal"], body > header > details[open] > nav[aria-label="Main navigation"] { display: flex; padding: 0.5rem 0; border-top: 1px solid rgba(226, 232, 240, 0.2); }
   body > header > details[open] > nav[aria-label="Navegación principal"] a, body > header > details[open] > nav[aria-label="Main navigation"] a { width: 100%; }
-  body > header > nav[aria-label="Selección de idioma"], body > header > nav[aria-label="Language selection"], body > header > nav[aria-label="Selección d’idioma"], body > header > nav[aria-label="Búsqueda"], body > header > nav[aria-label="Search"], body > header > nav[aria-label="Buscar"] { align-self: center; grid-row: 1; }
+  body > header > nav[aria-label="Selección de idioma"], body > header > nav[aria-label="Language selection"], body > header > nav[aria-label="Selección d’idioma"], body > header > nav[aria-label="Búsqueda"], body > header > nav[aria-label="Search"], body > header > nav[aria-label="Buscar"], body > header > nav[aria-label="Ayuda"], body > header > nav[aria-label="Help"] { align-self: center; grid-row: 1; }
   body > footer { flex-direction: column; gap: 0.25rem; padding: 0.65rem 0.75rem; }
   .contacto > section article { grid-template-columns: 1fr; text-align: center; }
   .contacto > section article img { grid-row: auto; margin: 0 auto 1rem; }

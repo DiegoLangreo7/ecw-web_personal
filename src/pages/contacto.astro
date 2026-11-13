@@ -1,5 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import outlook from '../assets/outlook.jpg';
+import linkedin from '../assets/linkedin.jpg';
+import github from '../assets/github.jpg';
 ---
 <Layout title="Contacto | Diego García">
   <main class="contacto">
@@ -12,42 +16,26 @@ import Layout from '../layouts/Layout.astro';
     <ul>
       <li>
         <a href="mailto:uo294255@uniovi.es">
-          <span aria-hidden="true">✉️</span>
+          <span aria-hidden="true"><Image src={outlook} alt="" width={48} height={48} /></span>
           <h2>Email</h2>
           <p>Hablemos directamente</p>
         </a>
       </li>
       <li>
         <a href="https://es.linkedin.com/in/diegolangreo" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">💼</span>
+          <span aria-hidden="true"><Image src={linkedin} alt="" width={48} height={48} /></span>
           <h2>LinkedIn</h2>
           <p>Mi trayectoria profesional</p>
         </a>
       </li>
       <li>
         <a href="https://github.com/DiegoLangreo7" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">💻</span>
+          <span aria-hidden="true"><Image src={github} alt="" width={48} height={48} /></span>
           <h2>GitHub</h2>
           <p>Explora mi código</p>
         </a>
       </li>
     </ul>
-
-    <aside>
-      <h2>¿En qué puedo ayudarte?</h2>
-      <details>
-        <summary>¿Qué canal debo utilizar?</summary>
-        <p>Utiliza el correo electrónico para consultas directas y LinkedIn para cuestiones profesionales y colaboración.</p>
-      </details>
-      <details>
-        <summary>¿Dónde puedo consultar tu trabajo?</summary>
-        <p>En GitHub encontrarás una selección de mis proyectos y en LinkedIn puedes conocer mi trayectoria profesional.</p>
-      </details>
-      <details>
-        <summary>¿Cómo puedo solicitar más información?</summary>
-        <p>Puedes escribirme directamente a través del enlace de correo electrónico situado en esta página.</p>
-      </details>
-    </aside>
 
   </main>
 </Layout>

@@ -64,14 +64,15 @@ import Layout from '../../layouts/Layout.astro';
       preview.append(highlighted, after);
       if (end < content.length) preview.append(' ...');
     };
-    const routes = ['/en/', '/en/about-me', '/en/experience', '/en/interests', '/en/contact', '/en/site-map'];
+    const routes = ['/en/', '/en/about-me', '/en/experience', '/en/interests', '/en/contact', '/en/site-map', '/en/help'];
     const viewNames: Record<string, string> = {
       '/en/': 'Home',
       '/en/about-me': 'About me',
       '/en/experience': 'Experience',
       '/en/interests': 'Interests',
       '/en/contact': 'Contact',
-      '/en/site-map': 'Site map'
+      '/en/site-map': 'Site map',
+      '/en/help': 'Help'
     };
     const index = await Promise.all(routes.map(async (route) => {
       try {

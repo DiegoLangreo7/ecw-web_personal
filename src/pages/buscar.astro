@@ -81,14 +81,15 @@ import Layout from '../layouts/Layout.astro';
     };
 
     // Rutas estáticas del sitio web que serán indexadas por el buscador
-    const routes = ['/', '/sobre-mi', '/formacion-trabajo', '/aficiones', '/contacto', '/mapa-sitio'];
+    const routes = ['/', '/sobre-mi', '/formacion-trabajo', '/aficiones', '/contacto', '/mapa-sitio', '/ayuda'];
     const viewNames: Record<string, string> = {
       '/': 'Inicio',
       '/sobre-mi': 'Sobre mí',
       '/formacion-trabajo': 'Experiencia',
       '/aficiones': 'Aficiones',
       '/contacto': 'Contacto',
-      '/mapa-sitio': 'Mapa del sitio'
+      '/mapa-sitio': 'Mapa del sitio',
+      '/ayuda': 'Ayuda'
     };
     
     // Proceso de indexación asíncrona: se obtienen todas las páginas mediante Fetch API
