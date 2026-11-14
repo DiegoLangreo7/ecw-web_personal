@@ -37,7 +37,7 @@ video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
   --color-cabecera: rgba(31, 49, 39, 0.85);
 }
 
-html { font-size: clamp(16px, 1vw + 14px, 18px); scroll-behavior: smooth; }
+html { font-size: clamp(16px, 1vw + 14px, 18px); scroll-behavior: smooth; scrollbar-gutter: stable;}
 body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; color: var(--color-texto); background-color: var(--color-fondo); line-height: 1.7; min-height: 100dvh; display: flex; flex-direction: column; }
 h1, h2, h3, h4 { font-family: 'Geist', system-ui, -apple-system, sans-serif; color: inherit; background-color: inherit; }
 
@@ -86,23 +86,20 @@ body > nav li + li::before { content: '/'; margin-right: 0.5rem; color: #64748b;
 body > nav a { color: var(--color-primario); background-color: #F6F5F2; }
 
 /* --- 3.4 Buscador --- */
-.busqueda > form { display: flex; align-items: end; gap: 0.75rem; max-width: 700px; margin: 0 auto 1rem; padding: 1.5rem; background-color: white; color: var(--color-texto); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
-.busqueda > form label { display: flex; flex: 1; flex-direction: column; gap: 0.4rem; font-weight: 600; }
-.busqueda > form input { width: 100%; padding: 0.7rem 0.8rem; color: var(--color-texto); background-color: #F6F5F2; border: 1px solid #CBD5E1; border-radius: 6px; font: inherit; }
+.busqueda > header { margin-bottom: 2rem; }
+.busqueda > form { width: 100%; max-width: 700px; box-sizing: border-box; margin: 0 auto 1rem; padding: 1.25rem; background-color: white; color: var(--color-texto); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+.busqueda > form label { display: flex; width: 100%; flex-direction: column; gap: 0.5rem; font-weight: 600; }
+.busqueda > form input { width: 100%; height: 44px; box-sizing: border-box; padding: 0 0.8rem; color: var(--color-texto); background-color: #F6F5F2; border: 1px solid #CBD5E1; border-radius: 6px; font: inherit; }
 .busqueda > form input:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 2px; }
-.busqueda > form button { padding: 0.7rem 1rem; color: white; background-color: var(--color-primario); border: 1px solid var(--color-primario); border-radius: 6px; cursor: pointer; font: inherit; font-weight: 600; }
-.busqueda > form button:hover, .busqueda > form button:focus-visible { background-color: var(--color-acento); border-color: var(--color-acento); }
-.busqueda > output { display: block; min-height: 1.5rem; margin: 0 auto 1rem; max-width: 700px; color: #475569; background-color: inherit; }
-.busqueda > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 700px; margin: 0 auto; list-style: none; }
-.busqueda > ul li { padding: 1.25rem; background-color: white; color: var(--color-texto); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
-.busqueda > ul li a { display: block; color: var(--color-primario); background-color: inherit; font-weight: 700; }
-.busqueda > ul li span { display: block; margin-top: 0.4rem; color: #475569; background-color: inherit; font-size: 0.9rem; }
-.busqueda > ul li p { margin-top: 0.75rem; color: #64748b; background-color: inherit; font-size: 0.85rem; line-height: 1.5; }
+.busqueda > output { display: block; width: 100%; max-width: 700px; min-height: 1.5rem; margin: 0 auto 1rem; color: #475569; background-color: inherit; }
+.busqueda > ul { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 700px; margin: 0 auto; list-style: none; }
+.busqueda > ul li { background-color: white; color: var(--color-texto); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); transition: transform 0.3s ease, border-color 0.3s ease; }
+.busqueda > ul li:hover, .busqueda > ul li:focus-within { transform: translateY(-2px); border-color: var(--color-acento); }
+.busqueda > ul li a { display: block; padding: 1.25rem; text-decoration: none; color: inherit; }
+.busqueda > ul li strong { display: block; color: var(--color-primario); font-weight: 700; }
+.busqueda > ul li span { display: block; margin-top: 0.4rem; color: #475569; font-size: 0.9rem; }
+.busqueda > ul li p { margin-top: 0.75rem; color: #64748b; font-size: 0.85rem; line-height: 1.5; overflow-wrap: anywhere; }
 .busqueda > ul li mark { padding: 0 0.1em; color: inherit; background-color: inherit; text-decoration: underline 2px var(--color-acento); text-underline-offset: 0.15em; font-weight: 700; }
-@media (max-width: 600px) {
-  .busqueda > form { align-items: stretch; flex-direction: column; }
-  .busqueda > ul { grid-template-columns: 1fr; }
-}
 
 /* --- 3.3 Contenedor Principal (Layout Main) --- */
 main { flex: 1; }

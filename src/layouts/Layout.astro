@@ -68,7 +68,7 @@ const rutaInglesa = es ? equivalentes[pathname as keyof typeof equivalentes] ?? 
 const rutaAsturiana = ast ? asturiano[equivalenciaEspanola as keyof typeof asturiano] ?? '/ast/' : asturiano[equivalenciaEspanola as keyof typeof asturiano] ?? '/ast/';
 const rutaSiguiente = es ? rutaInglesa : en ? rutaAsturiana : rutaEspanola;
 const idiomaSiguiente = es ? 'en' : en ? 'ast' : 'es';
-const textoSiguiente = es ? 'EN' : en ? 'AS' : 'ES';
+const textoSiguiente = es ? 'ENGLISH' : en ? 'ASTURIANO' : 'ESPAÑOL';
 const siteUrl = Astro.site ?? new URL('https://uo294255.netlify.app/');
 const absoluteUrl = (route: string) => new URL(route.replace(/^\/+/, ''), siteUrl).href;
 ---
@@ -162,8 +162,8 @@ const absoluteUrl = (route: string) => new URL(route.replace(/^\/+/, ''), siteUr
     {mostrarFooter && (
       <footer>
         <p>&copy; <strong>2026 Diego García</strong></p>
-        <p>{es ? 'Última actualización: ' : en ? 'Last updated: ' : 'Última actualización: '}<time datetime="2026-11-13">{es ? '13 de noviembre de 2026' : en ? 'November 13, 2026' : '13 de payares de 2026'}</time></p>
         <a href={es ? '/mapa-sitio' : en ? '/en/site-map' : '/ast/mapa-sitiu'}>{es ? 'Mapa del sitio' : en ? 'Site map' : 'Mapa del sitiu'}</a>
+        <p>{es ? 'Última actualización: ' : en ? 'Last updated: ' : 'Última actualización: '}<time datetime="2026-11-13">{es ? '13 de noviembre de 2026' : en ? 'November 13, 2026' : '13 de payares de 2026'}</time></p>
       </footer>
     )}
   </body>

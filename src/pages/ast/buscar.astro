@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 <Layout title="Buscar | Diego García" idioma="ast">
   <main class="busqueda">
     <header><h1>Buscar</h1><p>Atopa información en toles páxines del mio sitiu.</p></header>
-    <form role="search"><label>Testu que quies buscar<input type="search" name="q" placeholder="Exemplu: Android, cine o contactu" autocomplete="off" /></label><button type="submit">Buscar</button></form>
+    <form role="search"><label>Testu que quies buscar<input type="search" name="q" placeholder="Exemplu: Android, cine o contactu" autocomplete="off" /></label></form>
     <output aria-live="polite"></output><ul></ul>
   </main>
 </Layout>
@@ -16,20 +16,37 @@ import Layout from '../../layouts/Layout.astro';
   if (form instanceof HTMLFormElement && input instanceof HTMLInputElement && output instanceof HTMLOutputElement && resultsList instanceof HTMLUListElement) {
     const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
     const renderPreview = (preview: HTMLParagraphElement, content: string, query: string) => {
-      const start = normalize(content).indexOf(query);
-      if (start < 0) {
+      const characters = Array.from(content);
+      const normalizedCharacters = characters.map((character) => normalize(character));
+      const normalizedContent = normalizedCharacters.join('');
+      const matchPosition = normalizedContent.indexOf(query);
+
+      if (matchPosition < 0) {
         preview.textContent = content;
         return;
       }
-      const visibleStart = Math.max(0, start - 70);
-      const match = content.slice(start, start + query.length);
-      const end = Math.min(content.length, start + query.length + 110);
+
+      const offsets = normalizedCharacters.reduce<number[]>((values, character, index) => {
+        values.push((values[index - 1] ?? 0) + character.length);
+        return values;
+      }, []);
+      const startCharacter = offsets.findIndex((offset) => offset > matchPosition);
+      const endPosition = matchPosition + query.length;
+      const endCharacter = offsets.findIndex((offset) => offset >= endPosition) + 1;
+      const originalStart = characters.slice(0, startCharacter).join('').length;
+      const originalMatchEnd = characters.slice(0, endCharacter).join('').length;
+      const start = Math.max(0, originalStart - 70);
+      const end = Math.min(content.length, originalMatchEnd + 110);
+      const before = content.slice(start, originalStart);
+      const match = content.slice(originalStart, originalMatchEnd);
+      const after = content.slice(originalMatchEnd, end);
+
       preview.replaceChildren();
-      if (visibleStart > 0) preview.append('... ');
-      preview.append(content.slice(visibleStart, start));
+      if (start > 0) preview.append('... ');
+      preview.append(before);
       const highlighted = document.createElement('mark');
       highlighted.textContent = match;
-      preview.append(highlighted, content.slice(start + query.length, end));
+      preview.append(highlighted, after);
       if (end < content.length) preview.append(' ...');
     };
     const routes = ['/ast/', '/ast/sobre-mi', '/ast/formacion-trabayo', '/ast/aficiones', '/ast/contactu', '/ast/mapa-sitiu', '/ast/ayuda'];
@@ -52,26 +69,35 @@ import Layout from '../../layouts/Layout.astro';
         const blocks = Array.from(main.querySelectorAll(':scope > section, :scope > aside, :scope > article, :scope > ul'));
         const elements = blocks.length > 0 ? blocks : [main];
         return elements.map((element) => {
-          const heading = element.querySelector('h2, h3, h1')?.textContent?.trim() ?? pageDocument.title;
+          const headingEl = element.querySelector('h2, h3, h1');
+          const heading = headingEl?.textContent?.trim() ?? pageDocument.title;
           const content = element.textContent?.trim() ?? '';
-          return { route, heading, text: normalize(content), content };
+          const sectionId = element.id || headingEl?.id || '';
+          const finalRoute = sectionId ? `${route}#${sectionId}` : route;
+          return { route: finalRoute, baseRoute: route, heading, text: normalize(content), content };
         });
       } catch {
         return [];
       }
     }));
-    index.flat().forEach(({ route, heading, text, content }) => {
+    index.flat().forEach(({ route, baseRoute, heading, text, content }) => {
       const item = document.createElement('li');
       const link = document.createElement('a');
+      link.href = route;
+
+      const title = document.createElement('strong');
+      title.textContent = heading;
+
       const section = document.createElement('span');
+      section.textContent = `Vista: ${viewNames[baseRoute] ?? baseRoute}`;
+
       const preview = document.createElement('p');
+      preview.textContent = content;
+
+      link.append(title, section, preview);
+      item.append(link);
       item.dataset.searchText = text;
       item.dataset.preview = content;
-      link.href = route;
-      link.textContent = heading;
-      section.textContent = `Vista: ${viewNames[route] ?? route}`;
-      preview.textContent = content;
-      item.append(link, section, preview);
       item.hidden = true;
       resultsList.append(item);
     });
@@ -81,17 +107,22 @@ import Layout from '../../layouts/Layout.astro';
       let matches = 0;
       results.forEach((result) => {
         if (!(result instanceof HTMLLIElement)) return;
-        const visible = query.length > 0 && normalize(result.dataset.searchText ?? '').includes(query);
+        const searchableText = normalize(result.dataset.searchText ?? '');
+        const originalText = result.dataset.preview ?? '';
+        const visible = query.length > 0 && searchableText.includes(query);
         result.hidden = !visible;
         const preview = result.querySelector('p');
         if (preview instanceof HTMLParagraphElement && visible) {
-          renderPreview(preview, result.dataset.preview ?? '', query);
+          renderPreview(preview, originalText, query);
         }
         if (visible) matches += 1;
       });
       output.textContent = query.length === 0 ? '' : matches === 0 ? 'Nun s’atopó información con esi testu.' : `${matches} resultáu(s) atopáu(os).`;
     };
     input.addEventListener('input', updateResults);
-    form.addEventListener('submit', (event) => { event.preventDefault(); updateResults(); });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      updateResults();
+    });
   }
 </script>

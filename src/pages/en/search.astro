@@ -12,7 +12,6 @@ import Layout from '../../layouts/Layout.astro';
       <label>Text to search
         <input type="search" name="q" placeholder="Example: Android, cinema or contact" autocomplete="off" />
       </label>
-      <button type="submit">Search</button>
     </form>
 
     <output aria-live="polite"></output>
@@ -85,27 +84,36 @@ import Layout from '../../layouts/Layout.astro';
         const elements = blocks.length > 0 ? blocks : [main];
 
         return elements.map((element) => {
-          const heading = element.querySelector('h2, h3, h1')?.textContent?.trim() ?? pageDocument.title;
+          const headingEl = element.querySelector('h2, h3, h1');
+          const heading = headingEl?.textContent?.trim() ?? pageDocument.title;
           const content = element.textContent?.trim() ?? '';
-          return { route, heading, text: normalize(content), content };
+          const sectionId = element.id || headingEl?.id || '';
+          const finalRoute = sectionId ? `${route}#${sectionId}` : route;
+          return { route: finalRoute, baseRoute: route, heading, text: normalize(content), content };
         });
       } catch {
         return [];
       }
     }));
 
-    index.flat().forEach(({ route, heading, text, content }) => {
+    index.flat().forEach(({ route, baseRoute, heading, text, content }) => {
       const item = document.createElement('li');
       const link = document.createElement('a');
+      link.href = route;
+
+      const title = document.createElement('strong');
+      title.textContent = heading;
+
       const section = document.createElement('span');
+      section.textContent = `View: ${viewNames[baseRoute] ?? baseRoute}`;
+
       const preview = document.createElement('p');
+      preview.textContent = content;
+
+      link.append(title, section, preview);
+      item.append(link);
       item.dataset.searchText = text;
       item.dataset.preview = content;
-      link.href = route;
-      link.textContent = heading;
-      section.textContent = `View: ${viewNames[route] ?? route}`;
-      preview.textContent = content;
-      item.append(link, section, preview);
       item.hidden = true;
       resultsList.append(item);
     });
@@ -136,6 +144,7 @@ import Layout from '../../layouts/Layout.astro';
     };
 
     input.addEventListener('input', updateResults);
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       updateResults();
