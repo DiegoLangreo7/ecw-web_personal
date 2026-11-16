@@ -33,7 +33,7 @@ video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
   --color-fondo: #F6F5F2;
   --color-texto: #2C3631;
   --color-primario: #34503E;
-  --color-acento: #B84D2B; 
+  --color-acento: #8E3619;
   --color-cabecera: rgba(31, 49, 39, 0.92);
 }
 
@@ -86,7 +86,7 @@ body > footer a { color: #E2E8F0; background-color: transparent; margin-left: 0;
 /* --- 3.3 Migas de pan --- */
 body > nav { max-width: 1000px; width: 100%; margin: 0 auto; padding: 1rem 1.5rem 0; }
 body > nav ol { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; font-size: 0.9rem; }
-body > nav li + li::before { content: '/'; margin-right: 0.5rem; color: #475569; background-color: inherit; }
+body > nav li + li::before { content: '/'; margin-right: 0.5rem; color: #3E4C5E; background-color: inherit; }
 body > nav a { color: var(--color-primario); background-color: #F6F5F2; }
 
 /* --- 3.4 Buscador --- */
@@ -95,14 +95,14 @@ body > nav a { color: var(--color-primario); background-color: #F6F5F2; }
 .busqueda > form label { display: flex; width: 100%; flex-direction: column; gap: 0.5rem; font-weight: 600; }
 .busqueda > form input { width: 100%; height: 44px; box-sizing: border-box; padding: 0 0.8rem; color: var(--color-texto); background-color: #F6F5F2; border: 1px solid #CBD5E1; border-radius: 6px; font: inherit; }
 .busqueda > form input:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 2px; }
-.busqueda > output { display: block; width: 100%; max-width: 700px; min-height: 1.5rem; margin: 0 auto 1rem; color: #475569; background-color: inherit; }
+.busqueda > output { display: block; width: 100%; max-width: 700px; min-height: 1.5rem; margin: 0 auto 1rem; color: #3E4C5E; background-color: inherit; }
 .busqueda > ul { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 700px; margin: 0 auto; list-style: none; }
 .busqueda > ul li { background-color: white; color: var(--color-texto); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); transition: transform 0.3s ease, border-color 0.3s ease; }
 .busqueda > ul li:hover, .busqueda > ul li:focus-within { transform: translateY(-2px); border-color: var(--color-acento); }
 .busqueda > ul li a { display: block; padding: 1.25rem; text-decoration: none; color: inherit; background-color: inherit; }
 .busqueda > ul li strong { display: block; color: var(--color-primario); background-color: inherit; font-weight: 700; }
-.busqueda > ul li span { display: block; margin-top: 0.4rem; color: #475569; background-color: inherit; font-size: 0.9rem; }
-.busqueda > ul li p { margin-top: 0.75rem; color: #475569; background-color: inherit; font-size: 0.85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.busqueda > ul li span { display: block; margin-top: 0.4rem; color: #3E4C5E; background-color: inherit; font-size: 0.9rem; }
+.busqueda > ul li p { margin-top: 0.75rem; color: #3E4C5E; background-color: inherit; font-size: 0.85rem; line-height: 1.5; overflow-wrap: anywhere; }
 .busqueda > ul li mark { padding: 0 0.1em; color: inherit; background-color: inherit; text-decoration: underline 2px var(--color-acento); text-underline-offset: 0.15em; font-weight: 700; }
 
 /* --- 3.3 Contenedor Principal (Layout Main) --- */
@@ -110,7 +110,7 @@ main { flex: 1; }
 main:not(.inicio) { padding: 2rem 1.5rem 4rem; max-width: 1000px; margin: 0 auto; }
 main > header { text-align: center; margin-bottom: 4rem; }
 main > header h1 { color: var(--color-primario); background-color: inherit; font-size: 3rem; margin-bottom: 0.5rem; letter-spacing: -1px; }
-main > header p { color: #475569; background-color: inherit; font-size: 1.2rem; max-width: 600px; margin: 0 auto; font-weight: 500; }
+main > header p { color: #3E4C5E; background-color: inherit; font-size: 1.2rem; max-width: 600px; margin: 0 auto; font-weight: 500; }
 main ul { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; width: 100%; list-style: none; }
 @media (min-width: 768px) { main ul { grid-template-columns: repeat(3, 1fr); } }
 
@@ -164,13 +164,13 @@ main > ol li > article,
 .aficiones figure { text-align: center; }
 .aficiones img { border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s ease; margin: 0 auto; }
 .aficiones img:hover { transform: scale(1.02); }
-.aficiones figcaption { text-align: center; font-size: 0.9rem; color: #475569; background-color: inherit; margin-top: 0.5rem; font-style: italic; }
+.aficiones figcaption { text-align: center; font-size: 0.9rem; color: #3E4C5E; background-color: inherit; margin-top: 0.5rem; font-style: italic; }
 .aficiones section:nth-of-type(2) > figure:last-child { text-align: center; margin: 0 auto; }
 .aficiones section:nth-of-type(2) > figure:last-child h3 { color: var(--color-primario); background-color: inherit; margin-bottom: 1rem; }
 .aficiones video { width: 100%; max-width: 600px; border-radius: 6px; outline: none; margin: 0 auto; display: block; }
 .aficiones article { text-align: center; padding: 1.5rem; }
 .aficiones article h3 { margin-bottom: 0.5rem; color: var(--color-primario); background-color: inherit; font-size: 1.1rem; }
-.aficiones article p { margin-bottom: 1rem; font-size: 0.9rem; color: #475569; background-color: inherit; }
+.aficiones article p { margin-bottom: 1rem; font-size: 0.9rem; color: #3E4C5E; background-color: inherit; }
 .aficiones audio { width: 100%; height: 40px; outline: none; }
 .aficiones article img { margin: 0 auto 1.5rem auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; }
 
@@ -178,7 +178,7 @@ main > ol li > article,
 .contacto > ul a { text-decoration: none; color: var(--color-texto); background-color: inherit; display: flex; flex-direction: column; align-items: center; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; height: 100%; }
 .contacto > ul a:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(42, 67, 56, 0.1); border-color: var(--color-acento); }
 .contacto h2 { color: var(--color-primario); background-color: inherit; margin-bottom: 0.5rem; font-size: 1.5rem; }
-.contacto p { color: #475569; background-color: inherit; font-size: 0.95rem; }
+.contacto p { color: #3E4C5E; background-color: inherit; font-size: 0.95rem; }
 .contacto span { font-size: 3rem; margin-bottom: 1rem; color: inherit; background-color: inherit; }
 .contacto span img { width: 3rem; height: 3rem; object-fit: cover; border-radius: 6px; }
 .contacto > aside, .contacto > section, .ayuda > section { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid #e2e8f0; overflow-anchor: none; }
@@ -224,7 +224,7 @@ main > ol li > article,
 .formacion-trabajo h4 { color: var(--color-primario); background-color: inherit; font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
 .formacion-trabajo article p { margin-bottom: 1rem; }
 .formacion-trabajo article p:last-child { margin-bottom: 0; }
-.formacion-trabajo article header p:last-child { color: #475569; background-color: white; font-size: 0.9rem; margin-bottom: 0; }
+.formacion-trabajo article header p:last-child { color: #3E4C5E; background-color: white; font-size: 0.9rem; margin-bottom: 0; }
 .formacion-trabajo article ul { grid-template-columns: 1fr; gap: 0.5rem; margin: 0 0 1rem; padding-left: 1.5rem; list-style: disc; }
 .formacion-trabajo > section:nth-of-type(3) { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0; }
 .formacion-trabajo > section:nth-of-type(3) > article { display: grid; grid-template-columns: 120px 1fr; column-gap: 1.25rem; align-items: center; padding: 1.25rem; }
