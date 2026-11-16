@@ -85,6 +85,9 @@ const absoluteUrl = (route: string) => new URL(route.replace(/^\/+/, ''), siteUr
     <link rel="alternate" hreflang="x-default" href={absoluteUrl('/')} />
   </head>
   <body>
+    <a class="saltar-contenido" href="#contenido-principal">
+      {es ? 'Saltar al contenido principal' : en ? 'Skip to main content' : 'Saltar al conteníu principal'}
+    </a>
     <header>
       <details open>
         <summary aria-label={es ? 'Abrir menú de navegación' : en ? 'Open navigation menu' : 'Abrir menú de navegación'} title={es ? 'Menú' : en ? 'Menu' : 'Menú'}>
@@ -157,7 +160,9 @@ const absoluteUrl = (route: string) => new URL(route.replace(/^\/+/, ''), siteUr
       </nav>
     )}
 
-    <slot />
+    <div id="contenido-principal" class="contenido-principal" tabindex="-1">
+      <slot />
+    </div>
 
     {mostrarFooter && (
       <footer>

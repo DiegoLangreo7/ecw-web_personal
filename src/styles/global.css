@@ -34,12 +34,17 @@ video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
   --color-texto: #2C3631;
   --color-primario: #34503E;
   --color-acento: #B84D2B; 
-  --color-cabecera: rgba(31, 49, 39, 0.85);
+  --color-cabecera: rgba(31, 49, 39, 0.92);
 }
+
+.saltar-contenido { position: absolute; left: -9999px; top: 0; z-index: 200; padding: 0.75rem 1rem; background-color: var(--color-primario); color: white; font-weight: 700; text-decoration: none; border-radius: 0 0 6px 0; }
+.saltar-contenido:focus-visible { left: 0.5rem; top: 0.5rem; outline: 2px solid var(--color-acento); outline-offset: 2px; }
+.contenido-principal { flex: 1; scroll-margin-top: 4.5rem; }
+.contenido-principal:focus { outline: none; }
 
 html { font-size: clamp(16px, 1vw + 14px, 18px); scroll-behavior: smooth; scrollbar-gutter: stable;}
 body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; color: var(--color-texto); background-color: var(--color-fondo); line-height: 1.7; min-height: 100dvh; display: flex; flex-direction: column; }
-h1, h2, h3, h4 { font-family: 'Geist', system-ui, -apple-system, sans-serif; color: inherit; background-color: inherit; }
+h1, h2, h3, h4 { font-family: 'Geist', system-ui, sans-serif; color: inherit; background-color: inherit; }
 
 
 /* ==========================================================================
@@ -64,14 +69,13 @@ body > header > nav[aria-label="Ayuda"], body > header > nav[aria-label="Help"] 
 body > header > nav[aria-label="Ayuda"] a, body > header > nav[aria-label="Help"] a { padding: 0.25rem; }
 body > header > nav[aria-label="Ayuda"] svg, body > header > nav[aria-label="Help"] svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 body > header a { color: #E2E8F0; background-color: inherit; text-decoration: none; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.8px; padding: 0.4rem 0; position: relative; transition: color 0.3s ease; }
-body > header a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--color-acento); transition: width 0.3s ease-in-out; border-radius: 2px; }
-body > header a[aria-current="page"] { color: #E2E8F0; }
+body > header a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; color: inherit; background-color: var(--color-acento); transition: width 0.3s ease-in-out; border-radius: 2px; }
+body > header a[aria-current="page"] { color: #E2E8F0; background-color: inherit; }
 body > header a[aria-current="page"]::after { width: 100%; }
 body > header a:hover, body > header a:active { color: white; background-color: inherit; }
 body > header a:hover::after { width: 100%; }
 body > header a:focus-visible { outline: 2px dashed var(--color-acento); outline-offset: 6px; border-radius: 4px; color: white; background-color: inherit; }
 body > header summary { cursor: pointer; list-style: none; }
-body > header summary::-webkit-details-marker { display: none; }
 body > header summary svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
 /* --- 3.2 Pie de Página (Footer) --- */
@@ -82,7 +86,7 @@ body > footer a { color: #E2E8F0; background-color: transparent; margin-left: 0;
 /* --- 3.3 Migas de pan --- */
 body > nav { max-width: 1000px; width: 100%; margin: 0 auto; padding: 1rem 1.5rem 0; }
 body > nav ol { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; font-size: 0.9rem; }
-body > nav li + li::before { content: '/'; margin-right: 0.5rem; color: #64748b; }
+body > nav li + li::before { content: '/'; margin-right: 0.5rem; color: #475569; background-color: inherit; }
 body > nav a { color: var(--color-primario); background-color: #F6F5F2; }
 
 /* --- 3.4 Buscador --- */
@@ -95,10 +99,10 @@ body > nav a { color: var(--color-primario); background-color: #F6F5F2; }
 .busqueda > ul { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 700px; margin: 0 auto; list-style: none; }
 .busqueda > ul li { background-color: white; color: var(--color-texto); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); transition: transform 0.3s ease, border-color 0.3s ease; }
 .busqueda > ul li:hover, .busqueda > ul li:focus-within { transform: translateY(-2px); border-color: var(--color-acento); }
-.busqueda > ul li a { display: block; padding: 1.25rem; text-decoration: none; color: inherit; }
-.busqueda > ul li strong { display: block; color: var(--color-primario); font-weight: 700; }
-.busqueda > ul li span { display: block; margin-top: 0.4rem; color: #475569; font-size: 0.9rem; }
-.busqueda > ul li p { margin-top: 0.75rem; color: #64748b; font-size: 0.85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.busqueda > ul li a { display: block; padding: 1.25rem; text-decoration: none; color: inherit; background-color: inherit; }
+.busqueda > ul li strong { display: block; color: var(--color-primario); background-color: inherit; font-weight: 700; }
+.busqueda > ul li span { display: block; margin-top: 0.4rem; color: #475569; background-color: inherit; font-size: 0.9rem; }
+.busqueda > ul li p { margin-top: 0.75rem; color: #475569; background-color: inherit; font-size: 0.85rem; line-height: 1.5; overflow-wrap: anywhere; }
 .busqueda > ul li mark { padding: 0 0.1em; color: inherit; background-color: inherit; text-decoration: underline 2px var(--color-acento); text-underline-offset: 0.15em; font-weight: 700; }
 
 /* --- 3.3 Contenedor Principal (Layout Main) --- */
@@ -140,7 +144,7 @@ main > ol li > article,
 .sobre-mi > article { font-family: 'Georgia', serif; color: #334155; background-color: inherit; line-height: 1.9; font-size: 1.15rem; }
 .sobre-mi > article h2 { color: var(--color-primario); background-color: inherit; margin-bottom: 1.5rem; }
 .sobre-mi > article p { margin-bottom: 2rem; text-align: justify; }
-.sobre-mi > article p:first-of-type::first-letter { font-family: 'Geist', system-ui, -apple-system, sans-serif; color: var(--color-acento); background-color: inherit; font-size: 3.5rem; font-weight: bold; float: left; line-height: 1; margin-right: 0.5rem; margin-top: 0.2rem; }
+.sobre-mi > article p:first-of-type::first-letter { font-family: 'Geist', system-ui, sans-serif; color: var(--color-acento); background-color: inherit; font-size: 3.5rem; font-weight: bold; float: left; line-height: 1; margin-right: 0.5rem; margin-top: 0.2rem; }
 
 /* --- 4.3. VISTA: AFICIONES --- */
 /* Layout y Textos Base */
@@ -192,8 +196,7 @@ main > ol li > article,
 .contacto summary, .ayuda summary { color: var(--color-primario); background-color: #F6F5F2; cursor: pointer; font-weight: 700; }
 .contacto details p, .ayuda details p { margin: 0.75rem 0 0; padding-right: 1rem; }
 @media (max-width: 600px) {
-  body > header { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 0.5rem; padding: 0.65rem 0.75rem; }
-  body > header > details { display: contents; }
+  body > header { gap: 0.5rem; padding: 0.65rem 0.75rem; }
   body > header > details > summary { display: flex; grid-column: 1; grid-row: 1; align-items: center; width: max-content; padding: 0.25rem; }
   body > header > details > nav[aria-label="Navegación principal"], body > header > details > nav[aria-label="Main navigation"] { display: none; grid-column: 1 / -1; grid-row: 2; align-items: flex-start; flex-direction: column; gap: 0; width: 100%; }
   body > header > details[open] > nav[aria-label="Navegación principal"], body > header > details[open] > nav[aria-label="Main navigation"] { display: flex; padding: 0.5rem 0; border-top: 1px solid rgba(226, 232, 240, 0.2); }
@@ -221,7 +224,7 @@ main > ol li > article,
 .formacion-trabajo h4 { color: var(--color-primario); background-color: inherit; font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
 .formacion-trabajo article p { margin-bottom: 1rem; }
 .formacion-trabajo article p:last-child { margin-bottom: 0; }
-.formacion-trabajo article header p:last-child { color: #64748b; background-color: white; font-size: 0.9rem; margin-bottom: 0; }
+.formacion-trabajo article header p:last-child { color: #475569; background-color: white; font-size: 0.9rem; margin-bottom: 0; }
 .formacion-trabajo article ul { grid-template-columns: 1fr; gap: 0.5rem; margin: 0 0 1rem; padding-left: 1.5rem; list-style: disc; }
 .formacion-trabajo > section:nth-of-type(3) { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0; }
 .formacion-trabajo > section:nth-of-type(3) > article { display: grid; grid-template-columns: 120px 1fr; column-gap: 1.25rem; align-items: center; padding: 1.25rem; }
